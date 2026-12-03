@@ -5,7 +5,7 @@
 | Họ tên | MSSV | Tài khoản Git | Vai trò chính |
 |---|---|---|---|
 | Lưu Thành Long | 20227131 | LuuThanhLong04 | Khung dự án, A1, K-means tuần tự và local, benchmark, kiểm tra race/bộ nhớ, chạy thực nghiệm |
-| (TV2) | | | Dữ liệu và CSV, khởi tạo tâm, K-means atomic và reduction, lệnh a2, phân tích và biểu đồ, báo cáo, slide |
+| Nguyễn Minh Huy | 20227020 | NguyenMinhHuy3010 | Dữ liệu và CSV, khởi tạo tâm, K-means atomic và reduction, lệnh a2, phân tích và biểu đồ, báo cáo, slide |
 
 ## Nhật ký theo ngày
 
@@ -14,7 +14,7 @@ Mỗi người làm vào ngày của mình, cuối buổi ghi một dòng trư�
 | Ngày | Người làm | Công việc | Tệp chính | Kiểm chứng |
 |---|---|---|---|---|
 | 02/12 | Lưu Thành Long | Cài đặt môi trường, tạo khung bài tập lớn. | include/parallel_lab.hpp, scripts/build.py, src/main.cpp, tests/test_main.cpp | build.py: Test đạt; parallel_lab info in _OPENMP=201511 |
-| 03/12 | TV2 | | | |
+| 03/12 | Nguyễn Minh Huy | Cài đặt môi trường, nhận kho Git, xây dựng module đọc CSV và sinh dữ liệu tổng hợp có seed, bổ sung kiểm thử và viết mục 1 báo cáo. | data/sample.csv, src/data.cpp, tests/test_data.cpp, report/01_tong_quan.md | py -3 scripts/build.py: 5/5 test đạt |
 | 04/12 | TV1 | | | |
 | 05/12 | TV2 | | | |
 | 06/12 | TV1 | | | |
