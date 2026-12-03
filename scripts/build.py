@@ -9,6 +9,7 @@ Cach dung:
 import argparse
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -34,6 +35,16 @@ def main():
     parser.add_argument("--no-test", action="store_true", help="chi build, khong chay test")
     args = parser.parse_args()
 
+    cxx = shutil.which(args.cxx)
+    if cxx is None:
+        parser.error(f"khong tim thay trinh bien dich: {args.cxx}")
+    cxx = str(Path(cxx).absolute())
+    build_env = os.environ.copy()
+    if os.name == "nt":
+        # cc1plus va chuong trinh test can DLL cung bo voi trinh bien dich.
+        # Tranh nap nham DLL khi PATH chua ca MinGW64 va UCRT64.
+        build_env["PATH"] = str(Path(cxx).parent) + os.pathsep + build_env.get("PATH", "")
+
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 
@@ -54,16 +65,16 @@ def main():
 
     app = out / ("parallel_lab" + EXE)
     test_app = out / ("parallel_lab_tests" + EXE)
-    run([args.cxx, *flags, *include, *library, *program, "-o", app])
+    run([cxx, *flags, *include, *library, *program, "-o", app], env=build_env)
     if tests:
-        run([args.cxx, *flags, *include, "-I", ROOT / "tests", *library, *tests, "-o", test_app])
+        run([cxx, *flags, *include, "-I", ROOT / "tests", *library, *tests, "-o", test_app], env=build_env)
 
-    compiler = subprocess.check_output([args.cxx, "--version"], text=True).splitlines()[0]
+    compiler = subprocess.check_output([cxx, "--version"], text=True, env=build_env).splitlines()[0]
     manifest = {"compiler": compiler, "flags": flags}
     (out / "build.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     if tests and not args.no_test:
-        run([test_app, ROOT / "data" / "sample.csv"], cwd=out)
+        run([test_app, ROOT / "data" / "sample.csv"], cwd=out, env=build_env)
     print("BUILD OK:", app)
 
 
