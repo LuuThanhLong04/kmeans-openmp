@@ -14,20 +14,20 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Phần đã sử dụng:** từng phần được ghi ở các mục sau, theo ngày thực hiện.
 - **Chỉnh sửa của nhóm:** ghi ở các mục sau
 - **Kiểm chứng:** ghi ở các mục sau
-- **Commit/issue liên quan:** commit khởi tạo kho ngày 02/12/2026
+- **Commit/issue liên quan:** commit khởi tạo cho ngày 02/12/2026
 
 
 ### 4
-- **Thời gian:** 03/12/2026
+-**Thời gian:** 03/12/2026
 - **Người sử dụng:** [Nguyễn Minh Huy, 20227020]
-- **Công cụ/mô hình:** ChatGPT.
-- **Mục đích:** Giải thích kiến thức, tổng quan đề tài trong báo cáo bài tập lớn.
-- **Prompt hoặc tóm tắt prompt:** "Dựa vào yêu cầu môn Lập trình tính toán song song, chủ đề 6 K-means song song và kế hoạch phân công công việc của nhóm, lập kế hoạch nội dung cần làm cho từng phần việc cụ thể."
-- **Kết quả:** Mã nguồn đọc CSV, sinh dữ liệu tổng hợp và các bài kiểm thử dữ liệu. Phần đã sử dụng: src/data.cpp, tests/test_data.cpp, data/sample.csv. Hướng dẫn cấu hình GCC, thiết lập biến môi trường PATH và kiểm tra vị trí tệp dữ liệu. Mục 1 báo cáo gồm 4 phần: 1.1 Mục tiêu, 1.2 Câu hỏi thực nghiệm, 1.3 Phạm vi và 1.4 Tổ chức mã nguồn.
-- **Phần đã sử dụng:** src/data.cpp, tests/test_data.cpp, data/sample.csv, nội dung báo cáo trong tệp `report/01_tong_quan.md`.
-- **Chỉnh sửa của nhóm:** ghi ở các mục sau.
-- **Kiểm chứng:** ghi ở các mục sau.
-- **Commit/issue liên quan:** Commit bổ sung báo cáo mục 1 ngày 03/12/2026.
+- **Công cụ/mô hình:** Claude (Long sử dụng để hỗ trợ xây dựng tài liệu hướng dẫn Ngày 2, Huy tham khảo tài liệu); ChatGPT (Huy trực tiếp sử dụng).
+- **Mục đích:** Tham khảo hướng dẫn triển khai chức năng đọc CSV, sinh dữ liệu tổng hợp và kiểm thử cho bài toán K-means; hỗ trợ thiết lập môi trường lập trình, xử lý lỗi biên dịch và hoàn thiện phần tổng quan đề tài trong báo cáo.
+- **Prompt hoặc tóm tắt prompt:** Huy sử dụng tài liệu hướng dẫn Ngày 2 do Long cung cấp, không trực tiếp nhập prompt cho Claude. Với ChatGPT, Huy đặt câu hỏi về cách cấu hình GCC/MSYS2 trên Windows, thiết lập biến môi trường PATH, xử lý lỗi khi biên dịch và chạy kiểm thử, chuẩn hóa định dạng mã nguồn, đồng thời nhờ hỗ trợ xây dựng nội dung mục 1 của báo cáo theo yêu cầu đề tài K-means song song.
+- **Kết quả:** Mã nguồn mẫu cho chức năng đọc dữ liệu CSV, sinh dữ liệu tổng hợp và các bài kiểm thử được lấy từ tài liệu hướng dẫn Ngày 2 của nhóm. ChatGPT hỗ trợ giải thích cách cấu hình môi trường, xác định và xử lý lỗi khi biên dịch, kiểm tra đường dẫn tệp dữ liệu, chỉnh sửa định dạng mã nguồn và hoàn thiện mục 1 báo cáo gồm: 1.1 Mục tiêu, 1.2 Câu hỏi thực nghiệm, 1.3 Phạm vi và 1.4 Tổ chức mã nguồn.
+- **Phần đã sử dụng:** `src/data.cpp`, `tests/test_data.cpp`, `data/sample.csv` (tham khảo tài liệu hướng dẫn Ngày 2); nội dung tổng quan trong `report/01_tong_quan.md` và hướng dẫn xử lý lỗi môi trường từ ChatGPT.
+- **Chỉnh sửa của nhóm:** Huy đưa mã nguồn và dữ liệu mẫu từ tài liệu hướng dẫn vào đúng cấu trúc dự án, kiểm tra và điều chỉnh đường dẫn tệp CSV, loại bỏ các dòng trống thừa trong mã nguồn, sửa lỗi ký tự phát sinh khi sao chép, đồng thời rà soát và chỉnh sửa nội dung báo cáo cho phù hợp với đề tài và phân công của nhóm.
+- **Kiểm chứng:** Huy đã biên dịch và chạy bộ kiểm thử bằng `py -3 scripts/build.py`, có kết quả 5/5 bài kiểm thử đạt và `BUILD OK` trong quá trình triển khai. Sau khi chỉnh sửa định dạng mã nguồn, đã kiểm tra lại quá trình biên dịch bằng GCC. Các thay đổi được đối chiếu trước khi đưa lên GitHub.
+- **Commit/issue liên quan:** Ccommit khởi tạo cho ngày 03/12/2026.
 
 
 
