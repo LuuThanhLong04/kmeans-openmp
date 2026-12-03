@@ -1,6 +1,6 @@
 # 1. Tổng quan đề tài
 
-**Nguyễn Minh Huy – MSSV 20227020
+Nguyễn Minh Huy – MSSV 20227020
 
 ## 1.1. Mục tiêu
 
