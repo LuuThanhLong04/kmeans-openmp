@@ -9,7 +9,7 @@
 | Họ tên | MSSV | Tài khoản Git | Phụ trách |
 |---|---|---|---|
 | Lưu Thành Long | 20227131 | LuuThanhLong04 | Khung dự án, A1, K-means tuần tự và local, benchmark, kiểm tra race/bộ nhớ, thực nghiệm |
-| Nguyễn Minh Huy| 20227020 | NguyenMinhHuy3010 | Dữ liệu, khởi tạo tâm, K-means atomic và reduction, lệnh a2, phân tích và biểu đồ, báo cáo, slide |
+| Nguyễn Minh Huy | 20227020 | NguyenMinhHuy3010 | Dữ liệu, khởi tạo tâm, K-means atomic và reduction, lệnh a2, phân tích và biểu đồ, báo cáo, slide |
 
 ## Build và kiểm thử
 
