@@ -1,4 +1,3 @@
-
 // Tao du lieu tong hop va doc du lieu CSV cho A2.
 #include "parallel_lab.hpp"
 
