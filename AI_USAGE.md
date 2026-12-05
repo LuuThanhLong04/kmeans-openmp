@@ -18,7 +18,7 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 
 
 ### 2
--**Thời gian:** 03/12/2026
+- **Thời gian:** 03/12/2026
 - **Người sử dụng:** Nguyễn Minh Huy - 20227020
 - **Công cụ/mô hình:** Claude (Long sử dụng để hỗ trợ xây dựng tài liệu hướng dẫn Ngày 2, Huy tham khảo tài liệu); ChatGPT (Huy trực tiếp sử dụng).
 - **Mục đích:** Tham khảo hướng dẫn triển khai chức năng đọc CSV, sinh dữ liệu tổng hợp và kiểm thử cho bài toán K-means; hỗ trợ thiết lập môi trường lập trình, xử lý lỗi biên dịch và hoàn thiện phần tổng quan đề tài trong báo cáo.
@@ -27,7 +27,7 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Phần đã sử dụng:** `src/data.cpp`, `tests/test_data.cpp`, `data/sample.csv` (tham khảo tài liệu hướng dẫn Ngày 2); nội dung tổng quan trong `report/01_tong_quan.md` và hướng dẫn xử lý lỗi môi trường từ ChatGPT.
 - **Chỉnh sửa của nhóm:** Huy đưa mã nguồn và dữ liệu mẫu từ tài liệu hướng dẫn vào đúng cấu trúc dự án, kiểm tra và điều chỉnh đường dẫn tệp CSV, loại bỏ các dòng trống thừa trong mã nguồn, sửa lỗi ký tự phát sinh khi sao chép, đồng thời rà soát và chỉnh sửa nội dung báo cáo cho phù hợp với đề tài và phân công của nhóm.
 - **Kiểm chứng:** Huy đã biên dịch và chạy bộ kiểm thử bằng `py -3 scripts/build.py`, có kết quả 5/5 bài kiểm thử đạt và `BUILD OK` trong quá trình triển khai. Sau khi chỉnh sửa định dạng mã nguồn, đã kiểm tra lại quá trình biên dịch bằng GCC. Các thay đổi được đối chiếu trước khi đưa lên GitHub.
-- **Commit/issue liên quan:** Ccommit khởi tạo cho ngày 03/12/2026.
+- **Commit/issue liên quan:** `a76d994` (thêm dữ liệu và kiểm thử), `7570325`, `9138b05`, `659e4a6`, `4b475db`, `31aa714`, `c54c1e1` (các cập nhật ngày 03/12/2026).
 
 
 ### 3
@@ -48,6 +48,19 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Commit/issue liên quan:** Commit ngày 04/12/2026 "Thêm tích vô hướng hai vecto".
 
 
+
+### 4
+
+- **Thời gian:** 05/12/2026
+- **Người sử dụng:** Nguyễn Minh Huy - 20227020 - NguyenMinhHuy3010.
+- **Công cụ/mô hình:** Claude (Long sử dụng để chuẩn bị hướng dẫn và mã mẫu, theo lịch 10 ngày và nhật ký của nhóm); ChatGPT (Huy dùng phân tích công việc và xây dựng prompt theo thông tin Huy cung cấp); Codex (tác nhân trực tiếp thực hiện trong phiên này).
+- **Mục đích:** Hoàn thành phần Ngày 4: rà soát tồn đọng Ngày 2, cài đặt Random và K-means++, kiểm thử, soạn mục 4 báo cáo và thực hiện Git theo yêu cầu của Huy.
+- **Prompt hoặc tóm tắt prompt:** Đọc tệp mục tiêu do Huy cung cấp; đối chiếu hướng dẫn `Ngay04_0512_TV2_KhoiTaoTam.docx`, lịch 10 ngày và `KiemTra_0312_Commit_TV1_TV2.docx` trong gói `TTSSnew- 12.5.zip` với kho hiện tại; bảo toàn phần Ngày 3 của Long; triển khai, kiểm chứng rồi tạo commit riêng có tên tiếng Việt có dấu và push. Yêu cầu trực tiếp của Huy về commit riêng được ưu tiên so với quy ước một commit mỗi ngày trong tài liệu; không sửa lịch sử cũ.
+- **Kết quả:** Mã mẫu Random (Fisher–Yates), K-means++ (D²), bốn test và dàn ý mục 4 lấy từ tài liệu Ngày 4 do Long cung cấp, có nguồn hỗ trợ Claude theo lịch của nhóm. Codex tích hợp và điều chỉnh mã, mở rộng kiểm thử, soạn nội dung báo cáo bằng tiếng Việt, sửa các lỗi hiện còn và chuẩn bị các commit. Không ghi nhận ChatGPT là nguồn tạo mã mẫu này.
+- **Phần đã sử dụng:** `src/init.cpp`, `tests/test_init.cpp`, `report/04_kmeans.md`; chỉnh chú thích trong `tests/test_data.cpp`, khoảng trắng bảng `README.md`, thuật ngữ và kế hoạch `critical` trong `report/01_tong_quan.md`; cập nhật nhật ký và đóng góp. `src/data.cpp` chỉ bỏ dòng trống đầu tệp; `tests/test_data.cpp` cũng bỏ dòng trống đầu để chú thích nằm ở dòng 1. Giữ nguyên thuật toán dữ liệu và nội dung test cũ. `scripts/build.py` đã tự tìm tệp mới và xử lý PATH nên không cần sửa.
+- **Chỉnh sửa của nhóm:** Trong phiên được Huy giao, Codex bổ sung kiểm tra tràn N·D, kích thước dữ liệu, phương pháp, NaN/Inf; dùng `long double` và chuẩn hóa trọng số để giảm nguy cơ tràn số; giữ bất biến không chọn lại chỉ số. Bốn test được mở rộng với nhiều seed, K = N, điểm trùng, đầu vào sai và kiểm tra tỷ lệ D². Mục 4 do Codex hỗ trợ soạn theo dàn ý, có đối chiếu API; không khai rằng Huy đã tự viết hoặc đã trả lời câu hỏi bảo vệ. Mục Ngày 2 của Huy được sửa `-**` và `Ccommit`, bổ sung các mã commit đã có. Giữ nguyên các mục của Long và cách đánh số hiện hữu, thêm mục 4 nối tiếp mục 3. Không suy đoán công cụ đã thực hiện thay đổi build hoặc tách commit ngày 03/12 chỉ từ lịch sử Git.
+- **Kiểm chứng:** Chạy thực tế `py -3 scripts/build.py`: đầu vào 8/8 test đạt; sau thay đổi 12/12 test đạt và `BUILD OK`, không có cảnh báo với GCC UCRT64, C++17, `-Wall -Wextra -fopenmp -O3`. Bốn test mới giữ đúng tên trong hướng dẫn; kiểm tra cả hai phương pháp với K = 0, K > N, dữ liệu không hợp lệ và nhánh tổng D² bằng 0. Vì API chỉ trả tọa độ, test kiểm tra số lần xuất hiện của từng hàng; việc không lặp chỉ số còn được đối chiếu trực tiếp qua Fisher–Yates và `chosen`. Lệnh A1 của Long với 1.000.000 phần tử, 2 luồng chạy thành công. Log Terminal lưu cục bộ ở `build/ngay4-baseline.log` và `build/ngay4-validation.log`, không đưa sản phẩm build vào Git. Không chạy benchmark K-means hoặc tuyên bố đã kiểm chứng các chức năng Ngày 5–6.
+- **Commit/issue liên quan:** Các commit ngày 05/12 của Huy với tiêu đề “Cài đặt khởi tạo tâm Random và K-means++”, “Bổ sung kiểm thử khởi tạo tâm”, “Hoàn thiện lý thuyết thuật toán K-means”, “Chuẩn hóa mã nguồn xử lý dữ liệu”, “Chuẩn hóa kiểm thử dữ liệu”, “Hiệu chỉnh phần tổng quan đề tài”, “Hoàn thiện thông tin thành viên”, “Cập nhật nhật ký sử dụng AI ngày 05/12”, “Cập nhật đóng góp của Huy ngày 05/12”. Không tạo issue mới.
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
