@@ -1,4 +1,4 @@
-
+// Kiem thu sinh du lieu va doc CSV.
 #include "parallel_lab.hpp"
 #include "test_util.hpp"
 
