@@ -30,7 +30,8 @@ DotResult dot(const std::vector<double>& x, const std::vector<double>& y,
               bool parallel, int threads);
 
 // ---------------- A2: K-means ----------------
-enum class Mode { serial, local, atomic, reduction };
+// Cach xu ly tranh chap khi nhieu luong cung cong vao tong cua mot cum.
+enum class Mode { serial, local, atomic, reduction, critical };
 enum class Init { random, plus_plus };
 
 struct IterationTrace {
