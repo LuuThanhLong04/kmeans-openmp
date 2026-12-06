@@ -62,5 +62,22 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Kiểm chứng:** Chạy thực tế `py -3 scripts/build.py`: đầu vào 8/8 test đạt; sau thay đổi 12/12 test đạt và `BUILD OK`, không có cảnh báo với GCC UCRT64, C++17, `-Wall -Wextra -fopenmp -O3`. Bốn test mới giữ đúng tên trong hướng dẫn; kiểm tra cả hai phương pháp với K = 0, K > N, dữ liệu không hợp lệ và nhánh tổng D² bằng 0. Vì API chỉ trả tọa độ, test kiểm tra số lần xuất hiện của từng hàng; việc không lặp chỉ số còn được đối chiếu trực tiếp qua Fisher–Yates và `chosen`. Lệnh A1 của Long với 1.000.000 phần tử, 2 luồng chạy thành công. Log Terminal lưu cục bộ ở `build/ngay4-baseline.log` và `build/ngay4-validation.log`, không đưa sản phẩm build vào Git. Không chạy benchmark K-means hoặc tuyên bố đã kiểm chứng các chức năng Ngày 5–6.
 - **Commit/issue liên quan:** Các commit ngày 05/12 của Huy với tiêu đề “Cài đặt khởi tạo tâm Random và K-means++”, “Bổ sung kiểm thử khởi tạo tâm”, “Hoàn thiện lý thuyết thuật toán K-means”, “Chuẩn hóa mã nguồn xử lý dữ liệu”, “Chuẩn hóa kiểm thử dữ liệu”, “Hiệu chỉnh phần tổng quan đề tài”, “Hoàn thiện thông tin thành viên”, “Cập nhật nhật ký sử dụng AI ngày 05/12”, “Cập nhật đóng góp của Huy ngày 05/12”. Không tạo issue mới.
 
+
+### 5
+- **Thời gian:** 06/12/2026
+- **Người sử dụng:** Lưu Thành Long - 20227131
+- **Công cụ/mô hình:** Claude
+- **Mục đích:** Làm K-means tuần tự và song song kiểu local theo hướng dẫn của Claude, hỏi thêm khi chưa hiểu.
+- **Prompt hoặc tóm tắt prompt:** Nhờ Claude kiểm tra phần trước đó của Huy trên GitHub và hướng dẫn từng bước làm để hoàn thành nhiệm vụ công việc đã được phân chia sẵn cho từng thành viên trong ngày hôm đó, nhờ gợi ý thử nghiệm để hiểu vai trò của rào và lịch chia, nhờ tính tay và viết thêm một ví dụ test 6 điểm.
+- **Kết quả:** Code của 4 tệp cho K-means, ví dụ test 6 điểm, giải thích cách làm và gợi ý thử nghiệm.
+- **Phần đã sử dụng:**
+  - `include/parallel_lab.hpp`: thêm chế độ critical vào danh sách chế độ.
+  - `src/kmeans.cpp`: K-means tuần tự và song song local.
+  - `tests/kmeans_check.hpp`, `tests/test_kmeans.cpp`: kiểm thử K-means.
+  - Ví dụ 6 điểm thêm vào test tính tay `kmeans_vi_du_tinh_tay_4_diem`. Claude tính tay và viết, Long đối chiếu lại phép tính và chạy thử.
+- **Chỉnh sửa của nhóm:** Không sửa thuật toán mà Claude đưa ra. Tự sửa tạm code để kiểm chứng rồi trả lại như cũ (ghi ở mục Kiểm chứng).
+- **Kiểm chứng:** 16/16 test đạt. Thử bỏ rào sau bước gán (thêm nowait): 3 lần chạy đều 13/16, ba test K-means sai và nếu trả lại rào thì 16/16. Đổi lịch chia sang dynamic, 1: vẫn 16/16. Thêm ví dụ 6 điểm: vẫn 16/16.
+- **Commit/issue liên quan:** Các commit ngày 06/12/2026.
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
