@@ -24,6 +24,21 @@ TEST_CASE(kmeans_vi_du_tinh_tay_4_diem) {
             check_fit(data, fit);
         }
     }
+    
+    // Vi du 6 diem 1 chieu 0 2 10 12 20 22, tam dau 0 10 20.
+    // Vong 1: nhan {0,0,1,1,2,2}, tam moi 1 11 21, dich chuyen 1.
+    // Vong 2: nhan giu nguyen, dich chuyen 0 -> dung. SSE = 6 * 1 = 6.
+    const lab::Data line{6, 1, {0, 2, 10, 12, 20, 22}};
+    for (auto mode : {lab::Mode::serial, lab::Mode::local}) {
+        for (int p : {1, 2, 4}) {
+            const auto fit = lab::kmeans(line, {0, 10, 20}, mode, p, 20, 0.0, true);
+            require(fit.converged && fit.iterations == 2, "6 diem: sai so vong");
+            require(fit.centers == std::vector<double>{1, 11, 21}, "6 diem: sai tam");
+            require(fit.labels == std::vector<std::size_t>{0, 0, 1, 1, 2, 2}, "6 diem: sai nhan");
+            require(fit.sse == 6 && fit.final_empty == 0, "6 diem: sai SSE");
+            check_fit(line, fit);
+        }
+    }
 }
 
 TEST_CASE(kmeans_cum_rong_diem_trung_va_hoa) {
