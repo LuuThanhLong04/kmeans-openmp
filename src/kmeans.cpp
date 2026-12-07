@@ -1,9 +1,9 @@
-// A2: thuat toan Lloyd K-means, co 2 che do cong don:
+// A2: thuat toan Lloyd K-means, co 4 che do cong don:
 //   serial    : tuan tu, lam chuan so sanh
 //   local     : moi luong cong vao vung nho rieng, sau rao gop theo cum
-// (atomic, reduction, critical se them vao Ngay 6)
-// Buoc gan dung schedule(runtime): lich chia lay tu omp_set_schedule / OMP_SCHEDULE
-// (test dat static bang testing::use_schedule; lenh a2 o Ngay 6 co --schedule, --chunk).
+//   atomic    : moi phep cong vao mang chung duoc bao ve bang omp atomic
+//   reduction : OpenMP quan ly ban sao rieng va gop cac doan mang
+// Local giu schedule(runtime) cua Long; CLI a2 va test chon static.
 #include "parallel_lab.hpp"
 
 #include <algorithm>
@@ -76,8 +76,9 @@ Fit kmeans(const Data& data, std::vector<double> centers, Mode mode, int threads
         throw std::invalid_argument("kmeans: so tam khong hop le");
     if (threads < 1 || max_iterations == 0 || !std::isfinite(tolerance) || tolerance < 0.0)
         throw std::invalid_argument("kmeans: tham so khong hop le");
-    if (mode != Mode::serial && mode != Mode::local)
-        throw std::invalid_argument("kmeans: che do nay se duoc cai dat o Ngay 6");
+    if (mode != Mode::serial && mode != Mode::local &&
+        mode != Mode::atomic && mode != Mode::reduction)
+        throw std::invalid_argument("kmeans: che do khong ho tro");
 
     const std::size_t k = centers.size() / d;
     const std::size_t slots = k * d;
@@ -149,7 +150,7 @@ Fit kmeans(const Data& data, std::vector<double> centers, Mode mode, int threads
                 }
                 // RAO NGAM cuoi omp for: moi luong da gan xong va khong con doc tam cu.
 
-                #pragma omp master
+                #pragma omp masked
                 {
                     assign_done = ms_since(t);
                     fit.threads = team;
@@ -173,6 +174,65 @@ Fit kmeans(const Data& data, std::vector<double> centers, Mode mode, int threads
             fit.assign_ms += assign_done;
             fit.update_ms += ms_since(t) - assign_done;
 
+        } else if (mode == Mode::atomic) {
+            const auto t = Clock::now();
+            double assign_done = 0.0;
+            std::fill(sums.begin(), sums.end(), 0.0);
+            std::fill(counts.begin(), counts.end(), 0);
+            #pragma omp parallel num_threads(threads) reduction(+:sse) reduction(max:shift)
+            {
+                #pragma omp for schedule(static)
+                for (std::ptrdiff_t i = 0; i < n_loop; ++i) {
+                    const double* row = data.point(i);
+                    const Nearest m = nearest(row, C, k, d);
+                    const std::size_t c = m.cluster;
+                    #pragma omp atomic update
+                    N[c] += 1;
+                    for (std::size_t j = 0; j < d; ++j) {
+                        #pragma omp atomic update
+                        S[c * d + j] += row[j];
+                    }
+                    sse += m.distance;
+                }
+                // Rao ngam: tat ca phep cong va doc tam cu phai xong truoc cap nhat.
+                #pragma omp masked
+                {
+                    assign_done = ms_since(t);
+                    fit.threads = omp_get_num_threads();
+                }
+                #pragma omp for schedule(static)
+                for (std::ptrdiff_t c = 0; c < k_loop; ++c)
+                    shift = std::max(shift, update_center(C + c * d, S + c * d, N[c], d));
+            }
+            fit.assign_ms += assign_done;
+            fit.update_ms += ms_since(t) - assign_done;
+
+        } else {  // Mode::reduction (da kiem tra mode o dau ham)
+            auto t = Clock::now();
+            std::fill(sums.begin(), sums.end(), 0.0);
+            std::fill(counts.begin(), counts.end(), 0);
+            // OpenMP 4.5: ban sao rieng khoi tao 0, gop vao mang goc cuoi vung.
+            #pragma omp parallel num_threads(threads) reduction(+:S[:slots], N[:k], sse)
+            {
+                #pragma omp masked
+                fit.threads = omp_get_num_threads();
+
+                #pragma omp for schedule(static)
+                for (std::ptrdiff_t i = 0; i < n_loop; ++i) {
+                    const double* row = data.point(i);
+                    const Nearest m = nearest(row, C, k, d);
+                    ++N[m.cluster];
+                    add_point(row, d, S + m.cluster * d);
+                    sse += m.distance;
+                }
+            }
+            fit.assign_ms += ms_since(t);
+            // Chi doc mang goc sau khi reduction hoan tat. Theo thiet ke Ngay 6,
+            // cap nhat K*D toa do tuan tu, khong mo them vung song song.
+            t = Clock::now();
+            for (std::size_t c = 0; c < k; ++c)
+                shift = std::max(shift, update_center(C + c * d, S + c * d, N[c], d));
+            fit.update_ms += ms_since(t);
         }
 
         if (trace)
