@@ -1,4 +1,4 @@
-// Chuong trinh chinh: chon lenh info | a1.
+// Chuong trinh chinh: chon lenh info | a1 | a2.
 #include "cli.hpp"
 
 #include <iostream>
@@ -9,7 +9,11 @@ namespace {
 void usage() {
     std::cout << "Cach dung:\n"
                  "  parallel_lab info\n"
-                 "  parallel_lab a1 [--mode serial|omp] [--n N] [--threads T] [--reps R] [--data-seed S]\n";
+                 "  parallel_lab a1 [--mode serial|omp] [--n N] [--threads T] [--reps R] [--data-seed S]\n"
+                 "  parallel_lab a2 [--mode serial|local|atomic|reduction] [--n N] [--d D] [--k K]\n"
+                 "                  [--init kpp|random] [--seed S] [--groups G] [--data-seed S]\n"
+                 "                  [--threads T] [--max-iters I] [--tol E] [--csv FILE]\n"
+                 "                  [--labels-out FILE] [--trace-out FILE]\n";
 }
 }  // namespace
 
@@ -26,6 +30,10 @@ int main(int argc, char** argv) {
         }
         if (command == "a1") {
             cli::run_dot(cli::parse(argc, argv));
+            return 0;
+        }
+        if (command == "a2") {
+            cli::run_kmeans(cli::parse(argc, argv));
             return 0;
         }
         usage();
