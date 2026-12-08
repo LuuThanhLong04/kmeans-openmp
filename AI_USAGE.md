@@ -93,5 +93,21 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Kiểm chứng:** Biên dịch bằng GCC MSYS2 UCRT64, đạt 19/19 test, trong đó có 36 lượt kiểm thử chịu tải. Kiểm tra bốn chế độ trên cùng dữ liệu, kết quả SSE và số vòng hội tụ tương đương; lệnh A2 xuất được nhãn, trace và các thông số thời gian. Các chức năng A1 và `info` vẫn hoạt động bình thường.
 - **Commit/issue liên quan:** Các commit ngày 07/12/2026.
 
+
+### 7
+- **Thời gian:** 08/12/2026
+- **Người sử dụng:** Lưu Thành Long - 20227131
+- **Công cụ/mô hình:** Claude
+- **Mục đích:** Bổ sung thêm critical cho phần làm của Huy ngày 7/12, làm script benchmark và kiểm tra race, rò rỉ bộ nhớ theo hướng dẫn của Claude.
+- **Prompt hoặc tóm tắt prompt:** Hướng dẫn chi tiết cách bổ sung thêm critical và lịch chia để làm theo, hướng dẫn từng bước để bổ sung và làm vào ngày 8/12, nhờ kiểm tra kết quả chạy thử benchmark và các thao tác trên ubuntu.
+- **Kết quả:** Bản đủ 5 chế độ của 4 tệp code K-means, script benchmark, các lệnh kiểm tra Archer, ca đối chứng, Valgrind, ASan/UBSan.
+- **Phần đã sử dụng:**
+  - `src/kmeans.cpp`, `src/cli_kmeans.cpp`, `src/main.cpp`, `tests/test_kmeans_sync.cpp`: thay bản của Huy để có chế độ critical và lịch chia; giữ nguyên `tests/test_kmeans.cpp`.
+  - `scripts/benchmark.py`.
+  - Các lệnh kiểm tra và log trong `results/checks/` tự chạy trên máy mình.
+- **Chỉnh sửa của nhóm:** So với bản ngày 07/12 thì thay 4 tệp K-means của Huy bằng bản đủ 5 chế độ (thêm chế độ critical và lệnh a2 thêm tùy chọn --schedule, --chunk, thêm test lịch chia khiến cho tổng từ 19 lên 20 test), thêm script benchmark và thêm thư mục results/checks với 6 tệp log kiểm tra race và bộ nhớ.
+- **Kiểm chứng:** 20/20 test đạt, a2 chế độ critical trên dữ liệu mẫu ra SSE = 4, benchmark --quick chạy đủ 116 cấu hình, 580 lần đo, Archer 0 cảnh báo trên code gốc. Valgrind definitely lost 0 ở cả 5 chế độ và ASan/UBSan đạt 20/20.
+- **Commit/issue liên quan:** Các commit ngày 08/12/2026.
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.

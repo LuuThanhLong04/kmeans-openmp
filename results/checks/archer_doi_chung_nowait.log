@@ -1,0 +1,305 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Read of size 8 at 0x725000000830 by thread T3:
+    #0 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:165:34 (lab_nowait+0xe9871) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9871)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous write of size 8 at 0x725000000830 by main thread:
+    #0 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:146:21 (lab_nowait+0xe92c8) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe92c8)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #4 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #5 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 512 at 0x725000000800 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<unsigned long>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe78f6) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<unsigned long>>::allocate(std::allocator<unsigned long>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe78f6)
+    #3 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe78f6)
+    #4 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33 (lab_nowait+0xe78f6)
+    #5 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_Vector_base(unsigned long, std::allocator<unsigned long> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9 (lab_nowait+0xe78f6)
+    #6 std::vector<unsigned long, std::allocator<unsigned long>>::vector(unsigned long, std::allocator<unsigned long> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9 (lab_nowait+0xe78f6)
+    #7 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:104:30 (lab_nowait+0xe78f6)
+    #8 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #9 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T3 (tid=2947, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:165:34 in lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Read of size 8 at 0x727c00000180 by thread T2:
+    #0 lab::(anonymous namespace)::add_point(double const*, unsigned long, double*) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:19 (lab_nowait+0xe9897) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:166:25 (lab_nowait+0xe9897)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9897)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous write of size 8 at 0x727c00000180 by main thread:
+    #0 lab::(anonymous namespace)::add_point(double const*, unsigned long, double*) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:16 (lab_nowait+0xe932e) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:147:21 (lab_nowait+0xe932e)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe932e)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #5 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #6 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 3328 at 0x727c00000000 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<double>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe783c) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<double>>::allocate(std::allocator<double>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe783c)
+    #3 std::_Vector_base<double, std::allocator<double>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe783c)
+    #4 std::_Vector_base<double, std::allocator<double>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33 (lab_nowait+0xe783c)
+    #5 std::_Vector_base<double, std::allocator<double>>::_Vector_base(unsigned long, std::allocator<double> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9 (lab_nowait+0xe783c)
+    #6 std::vector<double, std::allocator<double>>::vector(unsigned long, std::allocator<double> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9 (lab_nowait+0xe783c)
+    #7 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:103:25 (lab_nowait+0xe783c)
+    #8 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #9 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T2 (tid=2946, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:19 in lab::(anonymous namespace)::add_point(double const*, unsigned long, double*)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Read of size 8 at 0x7250000008a0 by thread T2:
+    #0 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:165:34 (lab_nowait+0xe9871) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9871)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous write of size 8 at 0x7250000008a0 by thread T1:
+    #0 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:146:21 (lab_nowait+0xe92c8) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe92c8)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 512 at 0x725000000800 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<unsigned long>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe78f6) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<unsigned long>>::allocate(std::allocator<unsigned long>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe78f6)
+    #3 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe78f6)
+    #4 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33 (lab_nowait+0xe78f6)
+    #5 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_Vector_base(unsigned long, std::allocator<unsigned long> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9 (lab_nowait+0xe78f6)
+    #6 std::vector<unsigned long, std::allocator<unsigned long>>::vector(unsigned long, std::allocator<unsigned long> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9 (lab_nowait+0xe78f6)
+    #7 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:104:30 (lab_nowait+0xe78f6)
+    #8 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #9 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T2 (tid=2946, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T1 (tid=2945, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:165:34 in lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Read of size 8 at 0x727c000004c0 by thread T2:
+    #0 lab::(anonymous namespace)::add_point(double const*, unsigned long, double*) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:19 (lab_nowait+0xe9897) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:166:25 (lab_nowait+0xe9897)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9897)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous write of size 8 at 0x727c000004c0 by thread T1:
+    #0 lab::(anonymous namespace)::add_point(double const*, unsigned long, double*) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:16 (lab_nowait+0xe932e) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:147:21 (lab_nowait+0xe932e)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe932e)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 3328 at 0x727c00000000 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<double>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe783c) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<double>>::allocate(std::allocator<double>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe783c)
+    #3 std::_Vector_base<double, std::allocator<double>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe783c)
+    #4 std::_Vector_base<double, std::allocator<double>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33 (lab_nowait+0xe783c)
+    #5 std::_Vector_base<double, std::allocator<double>>::_Vector_base(unsigned long, std::allocator<double> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9 (lab_nowait+0xe783c)
+    #6 std::vector<double, std::allocator<double>>::vector(unsigned long, std::allocator<double> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9 (lab_nowait+0xe783c)
+    #7 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:103:25 (lab_nowait+0xe783c)
+    #8 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #9 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T2 (tid=2946, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T1 (tid=2945, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:19 in lab::(anonymous namespace)::add_point(double const*, unsigned long, double*)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Write of size 8 at 0x725800000480 by thread T2:
+    #0 lab::(anonymous namespace)::update_center(double*, double const*, unsigned long, unsigned long) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:64:19 (lab_nowait+0xe99ba) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:169:45 (lab_nowait+0xe99ba)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe99ba)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous read of size 8 at 0x725800000480 by main thread:
+    #0 lab::(anonymous namespace)::nearest(double const*, double const*, unsigned long, unsigned long) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:40:42 (lab_nowait+0xe9271) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:145:39 (lab_nowait+0xe9271)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9271)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #5 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #6 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 768 at 0x725800000300 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<double>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe63c3) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<double>>::allocate(std::allocator<double>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe63c3)
+    #3 std::_Vector_base<double, std::allocator<double>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe63c3)
+    #4 std::vector<double, std::allocator<double>>::reserve(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/vector.tcc:79:22 (lab_nowait+0xe63c3)
+    #5 lab::initialize(lab::Data const&, unsigned long, lab::Init, unsigned long) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/init.cpp:40:13 (lab_nowait+0xe63c3)
+    #6 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:67:20 (lab_nowait+0xef813) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #7 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T2 (tid=2946, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:64:19 in lab::(anonymous namespace)::update_center(double*, double const*, unsigned long, unsigned long)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Read of size 8 at 0x725000000880 by main thread:
+    #0 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:165:34 (lab_nowait+0xe9871) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9871)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #4 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #5 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous write of size 8 at 0x725000000880 by thread T1:
+    #0 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:146:21 (lab_nowait+0xe92c8) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe92c8)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 512 at 0x725000000800 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<unsigned long>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe78f6) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<unsigned long>>::allocate(std::allocator<unsigned long>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe78f6)
+    #3 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe78f6)
+    #4 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33 (lab_nowait+0xe78f6)
+    #5 std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_Vector_base(unsigned long, std::allocator<unsigned long> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9 (lab_nowait+0xe78f6)
+    #6 std::vector<unsigned long, std::allocator<unsigned long>>::vector(unsigned long, std::allocator<unsigned long> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9 (lab_nowait+0xe78f6)
+    #7 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:104:30 (lab_nowait+0xe78f6)
+    #8 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #9 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T1 (tid=2945, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:165:34 in lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Read of size 8 at 0x727c00000340 by main thread:
+    #0 lab::(anonymous namespace)::add_point(double const*, unsigned long, double*) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:19 (lab_nowait+0xe9897) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:166:25 (lab_nowait+0xe9897)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9897)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #5 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #6 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous write of size 8 at 0x727c00000340 by thread T1:
+    #0 lab::(anonymous namespace)::add_point(double const*, unsigned long, double*) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:16 (lab_nowait+0xe932e) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:147:21 (lab_nowait+0xe932e)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe932e)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 3328 at 0x727c00000000 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<double>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe783c) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<double>>::allocate(std::allocator<double>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe783c)
+    #3 std::_Vector_base<double, std::allocator<double>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe783c)
+    #4 std::_Vector_base<double, std::allocator<double>>::_M_create_storage(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:398:33 (lab_nowait+0xe783c)
+    #5 std::_Vector_base<double, std::allocator<double>>::_Vector_base(unsigned long, std::allocator<double> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:335:9 (lab_nowait+0xe783c)
+    #6 std::vector<double, std::allocator<double>>::vector(unsigned long, std::allocator<double> const&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:557:9 (lab_nowait+0xe783c)
+    #7 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:103:25 (lab_nowait+0xe783c)
+    #8 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #9 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T1 (tid=2945, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:51:19 in lab::(anonymous namespace)::add_point(double const*, unsigned long, double*)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2943)
+  Write of size 8 at 0x725800000300 by main thread:
+    #0 lab::(anonymous namespace)::update_center(double*, double const*, unsigned long, unsigned long) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:64:19 (lab_nowait+0xe99ba) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:169:45 (lab_nowait+0xe99ba)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe99ba)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #5 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:72:26 (lab_nowait+0xef8d7) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #6 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Previous read of size 8 at 0x725800000300 by thread T2:
+    #0 lab::(anonymous namespace)::nearest(double const*, double const*, unsigned long, unsigned long) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:40:42 (lab_nowait+0xe9271) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined_debug__) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:145:39 (lab_nowait+0xe9271)
+    #2 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) (.omp_outlined) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe9271)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 lab::kmeans(lab::Data const&, std::vector<double, std::allocator<double>>, lab::Mode, int, unsigned long, double, bool) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:132:13 (lab_nowait+0xe7b2a) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Location is heap block of size 768 at 0x725800000300 allocated by main thread:
+    #0 operator new(unsigned long) <null> (lab_nowait+0xe302b) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 std::__new_allocator<double>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27 (lab_nowait+0xe63c3) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #2 std::allocator_traits<std::allocator<double>>::allocate(std::allocator<double>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20 (lab_nowait+0xe63c3)
+    #3 std::_Vector_base<double, std::allocator<double>>::_M_allocate(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_vector.h:381:20 (lab_nowait+0xe63c3)
+    #4 std::vector<double, std::allocator<double>>::reserve(unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/vector.tcc:79:22 (lab_nowait+0xe63c3)
+    #5 lab::initialize(lab::Data const&, unsigned long, lab::Init, unsigned long) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/init.cpp:40:13 (lab_nowait+0xe63c3)
+    #6 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:67:20 (lab_nowait+0xef813) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #7 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+  Thread T2 (tid=2946, running) created by main thread at:
+    #0 pthread_create <null> (lab_nowait+0x63aaf) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 cli::run_kmeans(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>) /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/cli_kmeans.cpp:63:26 (lab_nowait+0xef7dc) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+    #3 main /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/src/main.cpp:37:13 (lab_nowait+0xf0a39) (BuildId: db4920a8737c70256867444e3a260a0823c868e1)
+
+SUMMARY: ThreadSanitizer: data race /mnt/c/Users/admin/Downloads/TTSSnew/kmeans-openmp/build-tsan/kmeans_nowait.cpp:64:19 in lab::(anonymous namespace)::update_center(double*, double const*, unsigned long, unsigned long)
+==================
+threads,prepare_ms,io_ms,runtime_ms,init_ms,compute_ms,total_ms,score,iterations,converged,final_empty,assign_ms,update_ms
+4,5.5067709999999996,0,1.4342330000000001,3.5158689999999999,274.61127199999999,285.07117099999999,57175.681243346051,80,0,0,214.89165500000004,59.228276999999991
+ThreadSanitizer: reported 8 warnings
