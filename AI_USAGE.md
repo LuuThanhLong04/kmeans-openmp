@@ -56,9 +56,9 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Người sử dụng:** Nguyễn Minh Huy – 20227020 – NguyenMinhHuy3010.
 - **Công cụ/mô hình:** Claude (tài liệu hướng dẫn do Long cung cấp), ChatGPT và Codex.
 - **Mục đích:** Hoàn thành phần Ngày 4 của dự án: cài đặt hai phương pháp khởi tạo tâm Random và K-means++, bổ sung kiểm thử, rà soát mã nguồn Ngày 2 và hoàn thiện mục 4 báo cáo.
-- **Prompt hoặc tóm tắt prompt:** Tham khảo tài liệu `Ngay04_0512_TV2_KhoiTaoTam.docx` của Long để tìm hiểu thuật toán Fisher–Yates và K-means++; đối chiếu mã nguồn hiện có, triển khai chức năng khởi tạo tâm, kiểm tra các trường hợp biên và hoàn thiện báo cáo. Sử dụng ChatGPT để phân tích yêu cầu, Codex hỗ trợ triển khai, rà soát mã nguồn và chạy kiểm thử.
+- **Prompt hoặc tóm tắt prompt:** Tham khảo tài liệu của Long để tìm hiểu thuật toán Fisher–Yates và K-means++; đối chiếu mã nguồn hiện có, triển khai chức năng khởi tạo tâm, kiểm tra các trường hợp biên và hoàn thiện báo cáo. Sử dụng ChatGPT để phân tích yêu cầu, Codex hỗ trợ triển khai, rà soát mã nguồn và chạy kiểm thử.
 - **Kết quả:** Hoàn thiện hai phương pháp khởi tạo tâm Random và K-means++, bổ sung bốn bài kiểm thử và hoàn thành báo cáo mục 4 về thuật toán Lloyd K-means. Chương trình biên dịch thành công, đạt 12/12 bài kiểm thử.
-- **Phần đã sử dụng:** Tham khảo mã mẫu và hướng dẫn trong tài liệu của Long; tích hợp vào `src/init.cpp`, bổ sung `tests/test_init.cpp` và `report/04_kmeans.md`. Đồng thời chỉnh sửa một số lỗi trình bày trong `src/data.cpp`, `tests/test_data.cpp`, `README.md`, `report/01_tong_quan.md` và cập nhật nhật ký, phân công nhóm. Codex hỗ trợ chỉnh sửa mã, kiểm thử và biên tập báo cáo.
+- **Phần đã sử dụng:** Tham khảo mã mẫu và hướng dẫn trong tài liệu của Long; tích hợp vào `src/init.cpp`, bổ sung `tests/test_init.cpp` và `report/04_kmeans.md`. Đồng thời chỉnh sửa một số lỗi trình bày trong `src/data.cpp`, `tests/test_data.cpp`, `README.md`, `report/01_tong_quan.md`. Codex hỗ trợ chỉnh sửa mã, kiểm thử và biên tập báo cáo.
 - **Chỉnh sửa của nhóm:** Điều chỉnh mã để phù hợp với cấu trúc dự án, bổ sung kiểm tra tham số đầu vào, xử lý điểm trùng và trường hợp tổng D² bằng 0. Mở rộng kiểm thử với nhiều giá trị seed và các trường hợp biên. Rà soát lại nội dung báo cáo, chuẩn hóa định dạng mã nguồn và giữ nguyên các chức năng đã hoàn thành trước đó.
 - **Kiểm chứng:** Biên dịch bằng GCC MSYS2 UCRT64 với C++17 và OpenMP, đạt 12/12 test, không có cảnh báo GCC. Kiểm tra tính tái lập theo seed, khả năng chọn đủ K tâm, xử lý dữ liệu không hợp lệ và điểm trùng. Các bài kiểm thử cũ và lệnh A1 của Long vẫn hoạt động bình thường.
 - **Commit/issue liên quan:** Commit ngày 05/12/2026.
@@ -87,7 +87,7 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Công cụ/mô hình:** Claude (tài liệu hướng dẫn do Long cung cấp), ChatGPT và Codex.
 - **Mục đích:** Tìm hiểu và hoàn thiện các phương pháp đồng bộ atomic, reduction trong K-means; xây dựng lệnh A2, bổ sung kiểm thử và hoàn thiện nội dung báo cáo được phân công.
 - **Prompt hoặc tóm tắt prompt:** Tham khảo tài liệu hướng dẫn Ngày 6 của Long để triển khai hai phương pháp atomic, reduction; bổ sung kiểm thử, kiểm tra tính đúng đắn so với phiên bản tuần tự và hoàn thiện lệnh A2. Sử dụng AI để giải thích những phần chưa rõ, hỗ trợ triển khai, rà soát mã nguồn và chạy kiểm thử.
-- **Kết quả:** Hoàn thiện bốn chế độ K-means gồm serial, local, atomic và reduction; bổ sung ba bài kiểm thử, xây dựng lệnh A2 và hoàn thiện báo cáo mục 5.3–5.5, 6.1. Chương trình biên dịch thành công, đạt 19/19 bài kiểm thử.
+- **Kết quả:** Hoàn thiện bốn chế độ K-means gồm serial, local, atomic và reduction; bổ sung ba bài kiểm thử, xây dựng lệnh A2 và hoàn thiện báo cáo. Chương trình biên dịch thành công, đạt 19/19 bài kiểm thử.
 - **Phần đã sử dụng:** Tham khảo mã mẫu và hướng dẫn trong tài liệu của Long; tích hợp vào `src/kmeans.cpp`, bổ sung `tests/test_kmeans_sync.cpp`, `src/cli_kmeans.cpp`, cập nhật `src/main.cpp` và các tệp báo cáo. Codex hỗ trợ chỉnh sửa mã, kiểm thử và biên tập nội dung.
 - **Chỉnh sửa của nhóm:** Điều chỉnh mã để tương thích với cấu trúc dự án, giữ nguyên phần serial và local của Long; bổ sung kiểm tra tham số đầu vào, xử lý các trường hợp biên và thay `omp master` bằng `omp masked` để khắc phục cảnh báo biên dịch. Các thay đổi đang được tôi kiểm tra lại trước khi đưa lên GitHub.
 - **Kiểm chứng:** Biên dịch bằng GCC MSYS2 UCRT64, đạt 19/19 test, trong đó có 36 lượt kiểm thử chịu tải. Kiểm tra bốn chế độ trên cùng dữ liệu, kết quả SSE và số vòng hội tụ tương đương; lệnh A2 xuất được nhãn, trace và các thông số thời gian. Các chức năng A1 và `info` vẫn hoạt động bình thường.
@@ -108,6 +108,19 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Chỉnh sửa của nhóm:** So với bản ngày 07/12 thì thay 4 tệp K-means của Huy bằng bản đủ 5 chế độ (thêm chế độ critical và lệnh a2 thêm tùy chọn --schedule, --chunk, thêm test lịch chia khiến cho tổng từ 19 lên 20 test), thêm script benchmark và thêm thư mục results/checks với 6 tệp log kiểm tra race và bộ nhớ.
 - **Kiểm chứng:** 20/20 test đạt, a2 chế độ critical trên dữ liệu mẫu ra SSE = 4, benchmark --quick chạy đủ 116 cấu hình, 580 lần đo, Archer 0 cảnh báo trên code gốc. Valgrind definitely lost 0 ở cả 5 chế độ và ASan/UBSan đạt 20/20.
 - **Commit/issue liên quan:** Các commit ngày 08/12/2026.
+
+### 8
+
+- **Thời gian:** 09/12/2026.
+- **Người sử dụng:** Nguyễn Minh Huy – 20227020.
+- **Công cụ/mô hình:** ChatGPT, Codex; tham khảo hướng dẫn ngày 8/12 do Long cung cấp.
+- **Mục đích:** Xây dựng phần phân tích số liệu thực nghiệm, biểu đồ và báo cáo.
+- **Prompt hoặc tóm tắt prompt:** Dựa trên tài liệu và mã nguồn được cung cấp bởi Long ở ngày 8/12, phân tích thống kê, chạy benchmark, kiểm tra kết quả.
+- **Kết quả:** Tạo `scripts/phan_tich.py`, `scripts/kiem_thu_phan_tich.py`, `scripts/tao_bao_cao.py`. Chạy thử benchmark hiệu năng và hội tụ, tạo bảng thống kê, tệp kiểm chứng và sáu biểu đồ từ dữ liệu thực tế trên máy.
+- **Phần đã sử dụng:** Các script Python, nội dung báo cáo, mẫu định dạng Word và kết quả phân tích thử. `phan_tich.py` được phát triển từ mã tham khảo Ngày 8, bổ sung kiểm tra dữ liệu đầu vào, baseline, sai lệch kết quả và các trường hợp thiếu dữ liệu. Codex trực tiếp hỗ trợ tạo phần lớn mã và nội dung mới.
+- **Chỉnh sửa của nhóm:** Điều chỉnh mã tham khảo cho phù hợp cấu trúc dự án, bổ sung kiểm thử và xử lý lỗi; giữ nguyên mã C++ và log kiểm chứng trước đó. Chưa ghi nhận phần chỉnh sửa trực tiếp của Huy sau khi Codex hoàn thành. Những nội dung còn thiếu thuộc phần của Long được giữ nguyên để bổ sung sau.
+- **Kiểm chứng:** Build đạt 20/20 test; năm nhóm kiểm thử Python và năm trường hợp đầu vào đặc biệt đều đạt. Bộ hiệu năng có 580 mẫu/116 cấu hình, 70 cấu hình A2 song song, không có kết quả khác serial hoặc thiếu baseline; 20 lượt chạm trần vòng lặp. Bộ hội tụ có 40 mẫu/40 cấu hình, sáu lượt chạm trần. Codex đối chiếu độc lập median, Q1, Q3, IQR và speedup của hai cấu hình, kết quả khớp với `tong_hop.csv`.
+- **Commit/issue liên quan:** Các commit ngày 09/12/2026.
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
