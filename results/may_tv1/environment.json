@@ -1,0 +1,54 @@
+{
+  "label": "May TV1",
+  "recorded_local_time": "2026-12-09T12:58:39",
+  "suite": "perf",
+  "quick": false,
+  "threads": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12
+  ],
+  "reps": 5,
+  "jobs": 116,
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpus": 12,
+    "python": "3.13.2",
+    "physical_cores": 6,
+    "ram_gib": 15.85,
+    "cpu": {
+      "Name": "12th Gen Intel(R) Core(TM) i5-12400F",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 2500
+    }
+  },
+  "build": {
+    "compiler": "g++.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r8) 13.2.0",
+    "flags": [
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-fopenmp",
+      "-O3",
+      "-DNDEBUG"
+    ]
+  },
+  "program_info": [
+    "_OPENMP=201511",
+    "compiler=13.2.0",
+    "omp_get_num_procs=12",
+    "omp_get_max_threads=12"
+  ],
+  "omp_env": {
+    "OMP_DYNAMIC": "false"
+  },
+  "gpu_used": false,
+  "data_seed": 2026,
+  "tolerance": 0.001
+}

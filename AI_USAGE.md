@@ -122,5 +122,18 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Kiểm chứng:** Build đạt 20/20 test; năm nhóm kiểm thử Python và năm trường hợp đầu vào đặc biệt đều đạt. Bộ hiệu năng có 580 mẫu/116 cấu hình, 70 cấu hình A2 song song, không có kết quả khác serial hoặc thiếu baseline; 20 lượt chạm trần vòng lặp. Bộ hội tụ có 40 mẫu/40 cấu hình, sáu lượt chạm trần. Codex đối chiếu độc lập median, Q1, Q3, IQR và speedup của hai cấu hình, kết quả khớp với `tong_hop.csv`.
 - **Commit/issue liên quan:** Các commit ngày 09/12/2026.
 
+
+### 9
+- **Thời gian:**  10/12/2026
+- **Người sử dụng:** Lưu Thành Long - 20227131
+- **Công cụ/mô hình:** Claude
+- **Mục đích:** Chạy thực nghiệm chính thức, phân tích số liệu và đọc kết quả theo hướng dẫn của Claude.
+- **Prompt hoặc tóm tắt prompt:** Nhờ Claude kiểm tra phần Ngày 8 của Huy, hướng dẫn từng bước chạy benchmark chính thức, bộ hội tụ, phân tích và thí nghiệm cờ biên dịch, hỏi chi tiết các tệp phan_tich.py, kiem_thu_phan_tich.py, tao_bao_cao.py làm gì.
+- **Kết quả:** Lệnh chạy và cách đọc kết quả, giải thích các số liệu speedup, đồng bộ, lịch chia, hội tụ, cờ biên dịch.
+- **Phần đã sử dụng:** Các lệnh chạy và toàn bộ số liệu trong `results/may_tv1/` và `results/may_tv1_hoitu/` tự chạy trên máy của mình (i5-12400F, 6 lõi/12 luồng).
+- **Chỉnh sửa của nhóm:** So với bản ngày 09/12: không sửa code; thêm hai thư mục kết quả chính thức (số liệu gốc, bảng thống kê, tệp kiểm chứng, 6 biểu đồ, kết quả cờ biên dịch, ảnh cấu hình máy).
+- **Kiểm chứng:** 20/20 test, kiem_thu_phan_tich.py 5/5, benchmark 580 lần đo, 116 cấu hình, a2_mismatch_vs_serial = 0, không thiếu baseline, bộ hội tụ trần 80 có 11/20 lần chạm trần, trần 400 thì 20/20 lần hội tụ (chậm nhất 364 vòng), cờ biên dịch: -O3 median 18,9 ms, -O2 34,8 ms, -O3 -march=native 13,8 ms.
+- **Commit/issue liên quan:** Commit ngày 10/12/2026.
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.

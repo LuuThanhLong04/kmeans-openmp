@@ -1,0 +1,23 @@
+{
+  "samples": 580,
+  "configurations": 116,
+  "a2_parallel_configurations": 70,
+  "a2_mismatch_vs_serial": 0,
+  "a2_unverified_configurations": 0,
+  "missing_baseline_configurations": 0,
+  "a2_runs_hit_iteration_cap": 40,
+  "configurations_below_five_runs": 0,
+  "perf_configurations_below_five_runs": 0,
+  "invalid_timing_configurations": 0,
+  "notes": [
+    "conv duoc thiet ke 1 lan/cau hinh; khong dung de ket luan hieu nang"
+  ],
+  "figures": {
+    "a1_tang_toc.png": "created",
+    "a2_tang_toc.png": "created",
+    "a2_dong_bo.png": "created",
+    "a2_lich_chia.png": "created",
+    "a2_khoi_tao.png": "created",
+    "hoi_tu.png": "skipped: Khong co du lieu khoi conv"
+  }
+}

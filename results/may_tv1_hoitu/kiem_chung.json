@@ -1,0 +1,23 @@
+{
+  "samples": 40,
+  "configurations": 40,
+  "a2_parallel_configurations": 0,
+  "a2_mismatch_vs_serial": 0,
+  "a2_unverified_configurations": 0,
+  "missing_baseline_configurations": 0,
+  "a2_runs_hit_iteration_cap": 11,
+  "configurations_below_five_runs": 40,
+  "perf_configurations_below_five_runs": 0,
+  "invalid_timing_configurations": 0,
+  "notes": [
+    "conv duoc thiet ke 1 lan/cau hinh; khong dung de ket luan hieu nang"
+  ],
+  "figures": {
+    "a1_tang_toc.png": "skipped: Khong co du lieu khoi a1_scale",
+    "a2_tang_toc.png": "skipped: Khong co du lieu khoi a2_scale",
+    "a2_dong_bo.png": "skipped: Khong co du lieu khoi a2_sync",
+    "a2_lich_chia.png": "skipped: Khong co du lieu khoi a2_sched",
+    "a2_khoi_tao.png": "skipped: Khong co du lieu khoi a2_init",
+    "hoi_tu.png": "created"
+  }
+}
