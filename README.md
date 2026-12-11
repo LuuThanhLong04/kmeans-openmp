@@ -1,6 +1,6 @@
 # K-means song song với OpenMP
 
-Đồ án Lập trình tính toán song song: A1 tích vô hướng và A2 chủ đề 6, K-means Lloyd. Bản hoàn thiện hiện ở dạng **cục bộ chờ nhóm duyệt**, chưa commit/push/tag. Xem [checklist](docs/doi_chieu_de_bai_ngay10.md) trước khi nộp.
+Đồ án Lập trình tính toán song song: A1 tích vô hướng và A2 chủ đề 6, K-means Lloyd. Xem [bảng đối chiếu đề bài](docs/doi_chieu_de_bai_ngay10.md).
 
 ## Thành viên
 
@@ -32,16 +32,17 @@ A1 có serial và OpenMP reduction. A2 có serial, local (tổng riêng có đ�
 
 ## Môi trường và build
 
-Python 3.10+, GCC C++17/OpenMP 4.5; Windows dùng MSYS2 UCRT64. Trên Linux/WSL dùng g++ có OpenMP và python3. Máy đo Long: i5-12400F, 6 lõi/12 luồng, RAM 15,85 GiB, GCC 13.2.0, Windows 11; xem environment.json. Máy demo Huy dùng GCC 16.2.0, không dùng thời gian demo thay cho kết quả Long.
+Python 3.10+, GCC hỗ trợ C++17 và OpenMP 4.5. Máy đo Long dùng GCC 13.2.0, MinGW-w64 WinLibs; Intel Core i5-12400F, 6 lõi vật lý/12 luồng logic, RAM 15,85 GiB, Windows 11. Nguồn chính thức: [environment.json](results/may_tv1/environment.json). Máy Huy dùng GCC 16.2.0, MSYS2 UCRT64 để kiểm thử và demo. Trên Linux/WSL dùng g++ có OpenMP và python3.
+
+Nếu dùng MSYS2, thêm thư mục `C:\msys64\ucrt64\bin` vào PATH trước khi build.
 
 ```powershell
-$env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
 py -3 -m pip install -r scripts/requirements.txt
 py -3 scripts/build.py
 py -3 scripts/kiem_thu_phan_tich.py
 ```
 
-Kỳ vọng 20/20 C++, 5/5 nhóm Python và BUILD OK. Có thể chọn compiler bằng `--cxx C:\msys64\ucrt64\bin\g++.exe`. Build tự ưu tiên DLL cùng compiler; khi chạy CLI riêng vẫn cần compiler trong PATH. GCC mới có thể cảnh báo `master` deprecated. Nếu alias py không chạy, gọi Python thật; máy Huy trong phiên dùng `C:\Users\MYPC\AppData\Local\Python\pythoncore-3.14-64\python.exe`.
+Kỳ vọng 20/20 C++, 5/5 nhóm Python và BUILD OK. Có thể chọn compiler bằng `--cxx C:\msys64\ucrt64\bin\g++.exe`. Build tự ưu tiên DLL cùng compiler; khi chạy CLI riêng vẫn cần compiler trong PATH. GCC 16 có thể cảnh báo master deprecated; đây là cảnh báo, không phải lỗi. Nếu lệnh py không chạy, dùng python.
 
 ## Chạy thử
 
@@ -67,9 +68,9 @@ py -3 scripts/benchmark.py --suite convergence --out results/tai_lap_huy_hoitu -
 py -3 scripts/phan_tich.py results/tai_lap_huy_hoitu
 ```
 
-Perf: warm-up bỏ đi, năm lần/cấu hình, xáo thứ tự. Conv: một lần/cấu hình để khảo sát chất lượng. `raw.csv` lưu mẫu; `tong_hop.csv` (summary) lưu thống kê và speedup; `kiem_chung.json` (validation) lưu sai khác/baseline; `environment.json` lưu máy/cờ/seed. `figures/` lưu hình. `analyze.py` và `make_docs.py` trong tài liệu hướng dẫn đã được đặt tên thực tế là `phan_tich.py` và `tao_bao_cao.py`.
+Perf: warm-up bỏ đi, năm lần/cấu hình, xáo thứ tự. Conv: một lần/cấu hình để khảo sát chất lượng. `raw.csv` lưu mẫu; `tong_hop.csv` (summary) lưu thống kê và speedup; `kiem_chung.json` (validation) lưu sai khác/baseline; `environment.json` lưu máy/cờ/seed. `figures/` lưu hình.
 
-Dữ liệu Long tại cd57551: 580 mẫu/116 cấu hình, 70 cấu hình A2 song song khớp serial, không thiếu baseline; perf có 40 lượt/8 cấu hình chạm trần. Conv: 11/20 chạm trần 80; trần 400 đều đạt ngưỡng. Metadata ghi ngày đo 09/12/2026, commit 10/12/2026; cần Long xác nhận. Sáu hình chính thức dùng tên a1_tang_toc, a2_tang_toc, a2_dong_bo, a2_lich_chia, a2_khoi_tao và hoi_tu. Không dùng results/thu_day8 làm kết quả nộp.
+Dữ liệu Long tại cd57551: 580 mẫu/116 cấu hình, 70 cấu hình A2 song song khớp serial, không thiếu baseline; perf có 40 lượt/8 cấu hình chạm trần. Conv: 11/20 chạm trần 80; trần 400 đều đạt ngưỡng. Số liệu đo ngày 09/12/2026, commit ngày 10/12/2026. Sáu hình chính thức dùng tên a1_tang_toc, a2_tang_toc, a2_dong_bo, a2_lich_chia, a2_khoi_tao và hoi_tu.
 
 ## Tài liệu
 
@@ -83,12 +84,13 @@ powershell -NoProfile -File scripts/xuat_pdf.ps1
 
 Nguồn Word là report/*.md và thong_tin.yaml, theo mẫu A4 Times New Roman 13; nguồn slide là slides/slides.md. Đóng Word/PowerPoint trước khi tạo lại. PDF phải xuất từ DOCX sau cập nhật mục lục, không tạo bản nội dung khác. Tạo lại PPTX sẽ ghi đè chỉnh sửa thủ công, nên giữ nội dung chính trong Markdown.
 
-## Kiểm chứng và hồ sơ chờ duyệt
+## Kiểm chứng và hồ sơ nộp
 
-Archer log test/CLI không có cảnh báo, đối chứng nowait có tám cảnh báo; ASan/UBSan 20/20. Valgrind có definitely/indirectly lost=0 và ERROR SUMMARY=0, nhưng bốn chế độ song song còn possibly lost=960 byte (TLS/runtime). Chỉ kết luận trong phạm vi đã chạy. Cần Long bổ sung transcript thiết lập Archer để tái lập đầy đủ.
+Archer log test/CLI không có cảnh báo, đối chứng nowait có tám cảnh báo; ASan/UBSan 20/20. Valgrind có definitely/indirectly lost=0 và ERROR SUMMARY=0, nhưng bốn chế độ song song còn possibly lost=960 byte (TLS/runtime). Chỉ kết luận trong phạm vi đã chạy. Phiên bản công cụ: [results/checks/phien_ban_cong_cu.txt](results/checks/phien_ban_cong_cu.txt). Kho hiện có log nhưng chưa có đầy đủ lệnh thiết lập/chạy Archer; mục 6.2–6.3 của báo cáo chưa được bổ sung.
+
+Báo cáo hiện thiếu mục 5.1–5.2, 6.2–6.3 và chương 8–9 do Long phụ trách, chưa phải bản hoàn chỉnh để nộp.
 
 - [Word](report/Bao_cao_KMeans_OpenMP.docx), [PDF](report/Bao_cao_KMeans_OpenMP.pdf), [PowerPoint](slides/Thuyet_trinh_KMeans_OpenMP.pptx).
 - Mã nguồn, data, scripts, results chính thức và log.
 - [AI_USAGE](AI_USAGE.md), [CONTRIBUTIONS](CONTRIBUTIONS.md), [THU_VIEN_VA_NGUON](THU_VIEN_VA_NGUON.md).
-- [Checklist](docs/doi_chieu_de_bai_ngay10.md), [demo](docs/huong_dan_demo_bao_ve.md), [báo cáo phiên](docs/bao_cao_phien_ngay10.md).
-
+- [Checklist](docs/doi_chieu_de_bai_ngay10.md), [demo](docs/huong_dan_demo_bao_ve.md).
