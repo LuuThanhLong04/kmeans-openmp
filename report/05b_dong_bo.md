@@ -1,8 +1,8 @@
 # 5. Thiết kế K-means song song — phần đồng bộ
 
-**Bản nháp còn thiếu mục 5.1–5.2:** chờ Long bổ sung `05_thiet_ke_song_song.md`; phần dưới bắt đầu từ 5.3.
+**Bản báo cáo chưa đầy đủ:** mục 5.1–5.2 do Long phụ trách chưa có; phần dưới bắt đầu từ 5.3.
 
-Phần Ngày 6, 07/12/2026, thuộc công việc của Nguyễn Minh Huy (20227020). Nội dung tiếp nối cài đặt serial và local của Long trong `src/kmeans.cpp`; không thay thế các mục 5.1–5.2 của Long. Codex hỗ trợ triển khai, kiểm chứng trên máy và soạn thảo theo tài liệu Ngày 6 do Long cung cấp; Huy cần đọc và duyệt trước khi nộp.
+Nội dung mô tả các phương án đồng bộ trong `src/kmeans.cpp`, tiếp nối cài đặt Serial và Local. Phân công và hỗ trợ AI được ghi trong CONTRIBUTIONS.md và AI_USAGE.md.
 
 ## 5.3. Phương án atomic
 
@@ -49,7 +49,7 @@ Long bổ sung Critical và lịch chia ngày 08/12, sau phần Atomic/Reduction
 
 Cả bốn chế độ song song dùng `schedule(runtime)` ở bước gán. `src/cli_kmeans.cpp` gọi `omp_set_schedule` từ `--schedule static|dynamic|guided` và `--chunk`; mặc định static, chunk 0. Dynamic chunk 1 cấp việc từng điểm; chunk 1000 gom một nghìn điểm; guided giảm dần kích thước khối. Bước cập nhật Local/Atomic/Critical vẫn chia static, Reduction cập nhật tuần tự.
 
-Mã hiện tại dùng `omp master` để ghi mốc thời gian và số luồng, phù hợp bộ đo GCC 13.2.0. Bản ngày 07/12 từng dùng masked để tránh cảnh báo GCC mới; đó là lịch sử, không phải mã bộ đo hiện tại. GCC 16.2.0 cảnh báo master deprecated nhưng vẫn build và đạt 20 test; phiên hoàn thiện không sửa mã thuật toán của Long.
+Mã hiện tại dùng `omp master` để ghi mốc thời gian và số luồng, phù hợp bộ đo GCC 13.2.0. Bản ngày 07/12 từng dùng masked để tránh cảnh báo GCC mới; đó là lịch sử, không phải mã bộ đo hiện tại. GCC 16.2.0 cảnh báo master deprecated nhưng vẫn build và đạt 20 test.
 
 Các mốc đo được giữ đúng cấu trúc `Fit`. `assign_ms` và `update_ms` là tổng thời gian qua các vòng Lloyd, có cả chi phí đồng bộ liên quan; không phải thời gian thuần của các phép tính số học. Local tính gộp các khối riêng vào bước cập nhật, còn reduction tính gộp của OpenMP vào bước gán. Với local/atomic, mốc phân chia được luồng chính ghi sau rào gán; do `master` không có rào riêng, các luồng khác có thể đã bắt đầu cập nhật trong lúc ghi mốc. Vì vậy, các số này dùng để quan sát phân bố chi phí theo cách cài đặt, không để so sánh tuyệt đối hai pha độc lập. Tổng `compute_ms` còn gồm cấp phát, điều khiển vòng lặp, trace nếu bật, gán lại nhãn cuối và đếm cụm rỗng.
 
