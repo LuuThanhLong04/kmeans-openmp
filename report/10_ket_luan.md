@@ -1,10 +1,10 @@
 # 10. Kết luận
 
-**Trạng thái bản nháp:** chương 8–9 chưa có trong commit của Long, đang chờ Long bổ sung theo lựa chọn của Huy. Các số trong chương này được đối chiếu trực tiếp với CSV chính thức, không được coi là đã đối chiếu với phần nhận xét chương 8–9 của Long.
+**Bản báo cáo chưa đầy đủ:** chương 8–9 do Long phụ trách chưa có. Các số trong chương này được đối chiếu trực tiếp với CSV chính thức.
 
 ## 10.1. Kết quả đạt được
 
-Đồ án cài đặt A1 tích vô hướng và A2 K-means Lloyd bằng C++17/OpenMP. Các kết luận dưới đây lấy từ `results/may_tv1/tong_hop.csv` và `results/may_tv1_hoitu/tong_hop.csv` trong commit `cd57551` của Long. Thời gian là median phần compute; IQR mô tả độ phân tán, không phải khoảng tin cậy. Mỗi cấu hình hiệu năng có năm lần đo trên i5-12400F, 6 lõi vật lý và 12 luồng logic. Metadata ghi thời điểm đo 09/12/2026, còn commit được tạo 10/12/2026; nhóm cần xác nhận chênh lệch ngày này trước khi nộp.
+Đồ án cài đặt A1 tích vô hướng và A2 K-means Lloyd bằng C++17/OpenMP. Các kết luận dưới đây lấy từ `results/may_tv1/tong_hop.csv` và `results/may_tv1_hoitu/tong_hop.csv` trong commit `cd57551` của Long. Thời gian là median phần compute; IQR mô tả độ phân tán, không phải khoảng tin cậy. Mỗi cấu hình hiệu năng có năm lần đo trên i5-12400F, 6 lõi vật lý và 12 luồng logic. Số liệu đo ngày 09/12/2026, commit ngày 10/12/2026.
 
 **A1.** Với N = 10⁷, speedup đạt 1,31× ở 6 luồng và 1,35× ở 12 luồng; efficiency tương ứng 21,85% và 11,25%. Với N = 10⁵, hai speedup chỉ là 0,63× và 0,39×: chi phí chia việc và đồng bộ lớn hơn lợi ích. N = 10⁶ đạt 2,77× ở 6 luồng, cao hơn N = 10⁷. Vì vậy, tăng quy mô không bảo đảm speedup luôn tăng. A1 đọc hai số double cho một phép nhân và một phép cộng, nên giới hạn băng thông/cache là cách giải thích phù hợp cho mức tăng thấp ở N lớn; nhóm chưa đo bộ đếm phần cứng để xác nhận riêng từng nguyên nhân.
 
@@ -26,11 +26,11 @@ Về lịch chia, khối `a2_sched` ở 6 luồng cho static 14,74 ms (IQR 2,44)
 
 **Tính đúng và hội tụ.** Bộ hiệu năng có 580 mẫu, 116 cấu hình; 70 cấu hình A2 song song đều khớp serial về SSE trong dung sai, số vòng và trạng thái dừng. Không thiếu baseline hoặc cấu hình chưa được kiểm chứng. Có 40 lượt chạm trần, thuộc 8 cấu hình A2; chạm trần là trạng thái dừng cần báo cáo, không tự động là lỗi song song. Bộ hội tụ chạy một lần mỗi cấu hình: 11/20 cấu hình chạm trần 80, còn ở trần 400 cả 20 cấu hình đạt ngưỡng, muộn nhất vòng 364. K-means++ không luôn đạt SSE thấp hơn Random ở mọi seed; cần xét cả thời gian khởi tạo, số vòng và trạng thái dừng.
 
-Bộ C++ hiện có 20 test; lần build cục bộ ngày 10/12 đạt 20/20, cùng năm nhóm kiểm thử Python đạt. Log Archer của Long có 20/20 test và không có cảnh báo race trong các lượt đã ghi; ca đối chứng bỏ rào ghi tám cảnh báo. Log ASan/UBSan đạt 20/20, không có chẩn đoán lỗi được ghi. Valgrind báo `definitely lost = 0`, `indirectly lost = 0`, `ERROR SUMMARY = 0` cho năm chế độ, nhưng bốn chế độ song song còn `possibly lost = 960 bytes in 3 blocks`, với stack liên quan cấp phát TLS/runtime. Do đó, kết luận phù hợp là chưa phát hiện lỗi trong phạm vi kiểm tra và không có rò rỉ chắc chắn được báo; không khẳng định tuyệt đối không có race hoặc không rò rỉ bộ nhớ.
+Bộ C++ hiện có 20 test; lần kiểm tra bằng Codex ngày 11/12/2026 đạt 20/20, cùng năm nhóm kiểm thử Python đạt. Log Archer của Long có 20/20 test và không có cảnh báo race trong các lượt đã ghi; ca đối chứng bỏ rào ghi tám cảnh báo. Log ASan/UBSan đạt 20/20, không có chẩn đoán lỗi được ghi. Valgrind báo `definitely lost = 0`, `indirectly lost = 0`, `ERROR SUMMARY = 0` cho năm chế độ, nhưng bốn chế độ song song còn `possibly lost = 960 bytes in 3 blocks`, với stack liên quan cấp phát TLS/runtime. Do đó, kết luận phù hợp là chưa phát hiện lỗi trong phạm vi kiểm tra và không có rò rỉ chắc chắn được báo; không khẳng định tuyệt đối không có race hoặc không rò rỉ bộ nhớ.
 
 ### Các hình chính thức dùng để đối chiếu kết luận
 
-Sáu hình dưới lấy nguyên bản từ dữ liệu Long đã commit, đặt tại bản nháp chương 10 để Huy xem cùng kết luận trong khi chờ chương 8–9. Khi Long bổ sung, nhóm có thể chuyển chúng về đúng chương để tránh lặp hình.
+Sáu hình dưới lấy nguyên bản từ bộ kết quả chính thức của Long, minh họa các kết luận về tốc độ và hội tụ.
 
 ![Hình 10.1. A1: N nhỏ chịu chi phí song song; N lớn tăng tốc hạn chế](results/may_tv1/figures/a1_tang_toc.png){width=95%}
 
