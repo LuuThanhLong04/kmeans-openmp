@@ -1,8 +1,10 @@
 # Demo và tập bảo vệ
 
-Thực hiện từ gốc kho. Các lần demo là kiểm tra chức năng, không thay benchmark Long. Nếu py lỗi alias, thay `py -3` bằng Python thật trên máy; máy Huy dùng `C:\Users\MYPC\AppData\Local\Python\pythoncore-3.14-64\python.exe`.
+Thực hiện từ gốc kho. Các lần demo là kiểm tra chức năng, không thay benchmark Long. Nếu lệnh py không chạy, thay `py -3` bằng `python`.
 
 ## 1. Build
+
+Dòng đặt PATH chỉ cần khi dùng MSYS2 UCRT64 và chưa cấu hình PATH.
 
 ```powershell
 $env:PATH = "C:\msys64\ucrt64\bin;" + $env:PATH
@@ -64,7 +66,7 @@ Chọn Local p=6: median 284,1692 ms, IQR 3,1369 ms; speedup 3,3949×, efficienc
 11. **K-means++ luôn tốt hơn?** Không. Ở seed 44, kpp chạm 80 vòng, Random hội tụ 26 vòng và SSE thấp hơn tại trần đó. Năm seed không chứng minh ưu thế phổ quát.
 12. **Chạm trần khác hội tụ?** `shift <= tolerance_squared` được xét trước khi dừng do hết vòng; đạt ngưỡng đúng vòng cuối vẫn là hội tụ. Conv có 11 ca chưa đạt tại 80, đều đạt khi trần 400.
 13. **Archer/Valgrind chứng minh gì?** Chỉ kiểm tra các thực thi đã chạy. Log gốc không cảnh báo race, đối chứng có tám; Valgrind không có definitely lost nhưng song song còn possibly lost 960 byte. Không tuyên bố an toàn tuyệt đối.
-14. **Nhóm dùng AI thế nào?** Claude hỗ trợ khung hướng dẫn/mã; ChatGPT và Codex hỗ trợ từng ngày. Codex trực tiếp viết nhiều phần, chạy kiểm tra và soạn tài liệu trong phiên này. Trình bày đúng AI_USAGE, không nói AI chỉ gợi ý.
-15. **Huy làm phần nào?** Dữ liệu, khởi tạo, Atomic/Reduction, CLI ban đầu, phân tích và hoàn thiện tài liệu với AI hỗ trợ. Critical/lịch chia, serial/local, benchmark và đo chính thức do Long phụ trách. Bản nháp bổ sung chương thiếu chờ nhóm duyệt.
+14. **Nhóm dùng AI thế nào?** Claude hỗ trợ khung hướng dẫn/mã; ChatGPT và Codex hỗ trợ từng ngày. Codex trực tiếp viết nhiều phần, chạy kiểm tra và soạn tài liệu theo AI_USAGE. Trình bày đúng AI_USAGE, không nói AI chỉ gợi ý.
+15. **Huy làm phần nào?** Dữ liệu, khởi tạo, Atomic/Reduction, CLI ban đầu, phân tích và hoàn thiện tài liệu với AI hỗ trợ. Critical/lịch chia, serial/local, benchmark và đo chính thức do Long phụ trách.
 
-Hai thành viên cần tự demo và hỏi chéo; chưa ghi nhận hoạt động bảo vệ thử này đã được nhóm thực hiện. Khi hỏi về ngày đo, nêu đúng metadata 09/12 và commit 10/12, chờ Long xác nhận; không sửa ngày theo suy đoán.
+Hai thành viên cần tự demo và hỏi chéo; chưa ghi nhận hoạt động bảo vệ thử này đã được nhóm thực hiện. Ngày đo ghi trong metadata là 09/12/2026; commit dữ liệu được tạo ngày 10/12/2026.
