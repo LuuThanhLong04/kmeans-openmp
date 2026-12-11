@@ -10,8 +10,8 @@ lang: vi-VN
 
 - **Long:** A1, Serial/Local, Critical và lịch chia bổ sung ngày 08/12; benchmark, kiểm chứng động, đo chính thức.
 - **Huy:** dữ liệu, khởi tạo, Atomic/Reduction, CLI A2 ban đầu; phân tích, báo cáo và slide.
-- Codex trực tiếp hỗ trợ soạn/sửa tài liệu; khung hướng dẫn có hỗ trợ Claude.
-- Nguồn kết quả: commit `cd57551`; phần hoàn thiện đang cục bộ, chờ duyệt.
+- Có dùng AI (Claude, ChatGPT, Codex); khai đầy đủ trong AI_USAGE.md.
+- Nguồn kết quả: commit `cd57551`, đo trên máy Long (i5-12400F, 6 lõi/12 luồng).
 
 # A1: từ phép cộng đến OpenMP
 
@@ -108,7 +108,7 @@ Local/Reduction thêm bộ nhớ theo p(KD+K). Atomic/Critical vẫn cần rào 
 - GCC 13.2.0, C++17, `-O3 -DNDEBUG -fopenmp`; OpenMP 4.5.
 - 1/2/4/6/8/12 luồng; **116 cấu hình × 5 lần = 580 mẫu**.
 - Warm-up bỏ đi, tiến trình mới, xáo thứ tự; báo median và IQR.
-- Metadata ghi 09/12, commit ngày 10/12: cần Long xác nhận ngày đo.
+- Số liệu đo ngày 09/12/2026, commit ngày 10/12/2026.
 
 # A2 Local: một triệu điểm
 
