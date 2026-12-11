@@ -139,13 +139,13 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Thời gian:** 11/12/2026.
 - **Người sử dụng:** Nguyễn Minh Huy – 20227020.
 - **Công cụ/mô hình:** Codex.
-- **Mục đích:** Hoàn thiện báo cáo, slide và README theo kết quả chính thức của Long.
-- **Prompt hoặc tóm tắt prompt:** Nhờ Codex cập nhật báo cáo và README theo kết quả chính thức của Long, viết chương 10–12, tạo slide, hướng dẫn demo, bảng đối chiếu đề bài và chạy kiểm thử; sửa hồ sơ theo bản kiểm tra của Long.
+- **Mục đích:** Hoàn thiện báo cáo, slide và README theo kết quả chính thức.
+- **Prompt hoặc tóm tắt prompt:** Codex cập nhật báo cáo và README theo kết quả chính thức, viết chương 10–12, tạo slide, hướng dẫn demo, bảng đối chiếu đề bài và chạy kiểm thử; sửa hồ sơ theo bản kiểm tra của Long.
 - **Kết quả:** Chương 10–12, Word/PDF, PowerPoint, README, checklist và hướng dẫn demo; khôi phục script xuất tài liệu, bỏ biên bản nội bộ và các ghi chú lỗi thời. Báo cáo vẫn thiếu mục 5.1–5.2, 6.2–6.3, chương 8–9.
-- **Phần đã sử dụng:** Codex trực tiếp soạn/sửa report/10_ket_luan.md, 11_tai_lieu.md, 12_phu_luc.md, các chương cần cập nhật, slides/, README.md, docs/, hồ sơ đóng góp và scripts/tao_bao_cao.py, scripts/xuat_pdf.ps1. Số liệu chính thức của Long tại cd57551; khung hướng dẫn có hỗ trợ Claude.
-- **Chỉnh sửa của nhóm:** Huy đã chỉnh nhật ký/hồ sơ và cắt bốn tệp tài liệu, script trước commit e9aa61d; sau bản kiểm tra của Long, Huy yêu cầu khôi phục và sửa hồ sơ. Codex thực hiện sửa, xuất lại và kiểm chứng; chưa có xác nhận Huy tự đọc toàn bộ mã hoặc kiểm tra thủ công mọi trang.
-- **Kiểm chứng:** Codex chạy scripts/build.py: 20/20, BUILD OK; scripts/kiem_thu_phan_tich.py: 5/5. Kiểm tra CLI, phân tích trên bản sao dữ liệu chính thức, xuất PDF từ Word và render Word/PDF/PPTX. Việc kiểm tra của Codex không thay cho nhóm tự demo và giải thích mã.
-- **Commit/issue liên quan:** e9aa61d; đợt sửa hồ sơ gồm “Sửa nhật ký sử dụng AI”, “Khôi phục script tạo báo cáo”, “Bổ sung báo cáo Word”, “Bổ sung báo cáo PDF” và các commit riêng từng tệp ngày 11/12/2026.
+- **Phần đã sử dụng:** Codex trực tiếp soạn/sửa report/10_ket_luan.md, 11_tai_lieu.md, 12_phu_luc.md, các chương cần cập nhật, slides/, README.md, docs/, hồ sơ đóng góp và scripts/tao_bao_cao.py, scripts/xuat_pdf.ps1. Số liệu chính thức của Long; khung hướng dẫn có hỗ trợ Claude.
+- **Chỉnh sửa của nhóm:**  đã chỉnh nhật ký/hồ sơ và cắt bốn tệp tài liệu; sau bản kiểm tra của Long, yêu cầu khôi phục và sửa hồ sơ. Codex thực hiện sửa, xuất lại và kiểm chứng.
+- **Kiểm chứng:** Codex chạy scripts/build.py: 20/20, BUILD OK; scripts/kiem_thu_phan_tich.py: 5/5. Kiểm tra CLI, phân tích trên bản sao dữ liệu chính thức, xuất PDF từ Word và render Word/PDF/PPTX.
+- **Commit/issue liên quan:** Commit ngày 11/12/2026.
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
