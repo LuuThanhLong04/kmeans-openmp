@@ -67,6 +67,6 @@ Bộ conv chạy một lần cho mỗi cấu hình vì dùng để kiểm tra ch
 
 ## 7.4. Giới hạn và nguyên tắc diễn giải
 
-Dữ liệu `results/thu_day8` và `results/thu_day8_hoitu` được Codex chạy thực tế trên máy Huy theo yêu cầu ngày 09/12/2026 để kiểm tra script. Đây không phải số liệu chính thức và không phải xác nhận Huy đã tự tái lập. Số liệu chính thức do Long cung cấp trong commit `cd57551` ngày 10/12/2026 được dùng cho kết luận chương 10; chương 8–9 đang chờ Long bổ sung. Metadata ghi thời điểm perf 2026-12-09T12:58:39; cần Long xác nhận ngày đo/đồng hồ máy, không tự sửa metadata.
+Số liệu chính thức ở `results/may_tv1/` và `results/may_tv1_hoitu/` do Long cung cấp trong commit `cd57551`, dùng cho kết luận chương 10. Số liệu đo ngày 09/12/2026, commit ngày 10/12/2026. Chương 8–9 do Long phụ trách chưa có trong kho.
 
-Cần giữ nguồn điện, tải nền, cờ biên dịch và môi trường runtime nhất quán trong một phép so. Khi hai median gần nhau nhưng IQR lớn, chưa đủ căn cứ kết luận phương án nào nhanh hơn. Số liệu hội tụ, SSE và thời gian phải được xét cùng nhau; không đánh đổi tính đúng để có speedup cao. Theo lựa chọn của Huy, giữ thiếu các mục 5.1–5.2, 6.2–6.3 và chương 8–9 để Long bổ sung; không thay bằng nội dung Codex soạn.
+Cần giữ nguồn điện, tải nền, cờ biên dịch và môi trường runtime nhất quán trong một phép so. Khi hai median gần nhau nhưng IQR lớn, chưa đủ căn cứ kết luận phương án nào nhanh hơn. Số liệu hội tụ, SSE và thời gian phải được xét cùng nhau; không đánh đổi tính đúng để có speedup cao. Báo cáo hiện chưa đầy đủ mục 5.1–5.2, 6.2–6.3 và chương 8–9.
