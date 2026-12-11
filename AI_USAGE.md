@@ -89,7 +89,7 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Prompt hoặc tóm tắt prompt:** Tham khảo tài liệu hướng dẫn Ngày 6 của Long để triển khai hai phương pháp atomic, reduction; bổ sung kiểm thử, kiểm tra tính đúng đắn so với phiên bản tuần tự và hoàn thiện lệnh A2. Sử dụng AI để giải thích những phần chưa rõ, hỗ trợ triển khai, rà soát mã nguồn và chạy kiểm thử.
 - **Kết quả:** Hoàn thiện bốn chế độ K-means gồm serial, local, atomic và reduction; bổ sung ba bài kiểm thử, xây dựng lệnh A2 và hoàn thiện báo cáo. Chương trình biên dịch thành công, đạt 19/19 bài kiểm thử.
 - **Phần đã sử dụng:** Tham khảo mã mẫu và hướng dẫn trong tài liệu của Long; tích hợp vào `src/kmeans.cpp`, bổ sung `tests/test_kmeans_sync.cpp`, `src/cli_kmeans.cpp`, cập nhật `src/main.cpp` và các tệp báo cáo. Codex hỗ trợ chỉnh sửa mã, kiểm thử và biên tập nội dung.
-- **Chỉnh sửa của nhóm:** Điều chỉnh mã để tương thích với cấu trúc dự án, giữ nguyên phần serial và local của Long; bổ sung kiểm tra tham số đầu vào, xử lý các trường hợp biên và thay `omp master` bằng `omp masked` để khắc phục cảnh báo biên dịch. Các thay đổi đang được tôi kiểm tra lại trước khi đưa lên GitHub.
+- **Chỉnh sửa của nhóm:** Điều chỉnh mã để tương thích với cấu trúc dự án, giữ nguyên phần serial và local của Long; bổ sung kiểm tra tham số đầu vào, xử lý các trường hợp biên và thay `omp master` bằng `omp masked` để khắc phục cảnh báo biên dịch.
 - **Kiểm chứng:** Biên dịch bằng GCC MSYS2 UCRT64, đạt 19/19 test, trong đó có 36 lượt kiểm thử chịu tải. Kiểm tra bốn chế độ trên cùng dữ liệu, kết quả SSE và số vòng hội tụ tương đương; lệnh A2 xuất được nhãn, trace và các thông số thời gian. Các chức năng A1 và `info` vẫn hoạt động bình thường.
 - **Commit/issue liên quan:** Các commit ngày 07/12/2026.
 
@@ -118,7 +118,7 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Prompt hoặc tóm tắt prompt:** Dựa trên tài liệu và mã nguồn được cung cấp bởi Long ở ngày 8/12, phân tích thống kê, chạy benchmark, kiểm tra kết quả.
 - **Kết quả:** Tạo `scripts/phan_tich.py`, `scripts/kiem_thu_phan_tich.py`, `scripts/tao_bao_cao.py`. Chạy thử benchmark hiệu năng và hội tụ, tạo bảng thống kê, tệp kiểm chứng và sáu biểu đồ từ dữ liệu thực tế trên máy.
 - **Phần đã sử dụng:** Các script Python, nội dung báo cáo, mẫu định dạng Word và kết quả phân tích thử. `phan_tich.py` được phát triển từ mã tham khảo Ngày 8, bổ sung kiểm tra dữ liệu đầu vào, baseline, sai lệch kết quả và các trường hợp thiếu dữ liệu. Codex trực tiếp hỗ trợ tạo phần lớn mã và nội dung mới.
-- **Chỉnh sửa của nhóm:** Điều chỉnh mã tham khảo cho phù hợp cấu trúc dự án, bổ sung kiểm thử và xử lý lỗi; giữ nguyên mã C++ và log kiểm chứng trước đó. Chưa ghi nhận phần chỉnh sửa trực tiếp của Huy sau khi Codex hoàn thành. Những nội dung còn thiếu thuộc phần của Long được giữ nguyên để bổ sung sau.
+- **Chỉnh sửa của nhóm:** Điều chỉnh mã tham khảo cho phù hợp cấu trúc dự án, bổ sung kiểm thử và xử lý lỗi; giữ nguyên mã C++ và log kiểm chứng trước đó. Các bước điều chỉnh và kiểm chứng này do Codex thực hiện; chưa có xác nhận Huy tự đọc mã, chạy lại kiểm thử và xem đủ sáu biểu đồ.
 - **Kiểm chứng:** Build đạt 20/20 test; năm nhóm kiểm thử Python và năm trường hợp đầu vào đặc biệt đều đạt. Bộ hiệu năng có 580 mẫu/116 cấu hình, 70 cấu hình A2 song song, không có kết quả khác serial hoặc thiếu baseline; 20 lượt chạm trần vòng lặp. Bộ hội tụ có 40 mẫu/40 cấu hình, sáu lượt chạm trần. Codex đối chiếu độc lập median, Q1, Q3, IQR và speedup của hai cấu hình, kết quả khớp với `tong_hop.csv`.
 - **Commit/issue liên quan:** Các commit ngày 09/12/2026.
 
@@ -136,16 +136,16 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Commit/issue liên quan:** Commit ngày 10/12/2026.
 
 ### 10
-- **Thời gian:** 11/12/2026
+- **Thời gian:** 11/12/2026.
 - **Người sử dụng:** Nguyễn Minh Huy – 20227020.
-- **Công cụ/mô hình:** Codex
-- **Mục đích:** Cập nhật kết quả Long, hoàn thiện tài liệu và báo cáo.
-- **Prompt hoặc tóm tắt prompt:** kiểm tra dữ liệu, chạy mô phỏng, tổng hợp báo cáo.
-- **Kết quả:** Codex hướng dẫn demo; cập nhật báo cáo cũ, README và script xuất tài liệu.
-- **Phần đã sử dụng:** Nội dung và script; kết quả phần công việc ngày 10/12 của Long.
-- **Chỉnh sửa của nhóm:**Hoàn thiện báo cáo và chạy kiểm thử hoàn thành lại các mục ở các ngày trước.
-- **Kiểm chứng:**  Codex chạy kiểm thử C++ đạt 20/20, kiểm thử Python đạt 5/5 nhóm và 16 lượt chạy CLI thành công. Kết quả thống kê được đối chiếu trên bộ dữ liệu chính thức gồm 620 mẫu và cho kết quả khớp. Báo cáo Word đã cập nhật mục lục, xuất PDF; slide được kiểm tra và chỉnh sửa bố cục. Huy chưa thực hiện bước duyệt cuối.
-- **Commit/issue liên quan:** Commit ngày 11/12/2026.
+- **Công cụ/mô hình:** Codex.
+- **Mục đích:** Hoàn thiện báo cáo, slide và README theo kết quả chính thức của Long.
+- **Prompt hoặc tóm tắt prompt:** Nhờ Codex cập nhật báo cáo và README theo kết quả chính thức của Long, viết chương 10–12, tạo slide, hướng dẫn demo, bảng đối chiếu đề bài và chạy kiểm thử; sửa hồ sơ theo bản kiểm tra của Long.
+- **Kết quả:** Chương 10–12, Word/PDF, PowerPoint, README, checklist và hướng dẫn demo; khôi phục script xuất tài liệu, bỏ biên bản nội bộ và các ghi chú lỗi thời. Báo cáo vẫn thiếu mục 5.1–5.2, 6.2–6.3, chương 8–9.
+- **Phần đã sử dụng:** Codex trực tiếp soạn/sửa report/10_ket_luan.md, 11_tai_lieu.md, 12_phu_luc.md, các chương cần cập nhật, slides/, README.md, docs/, hồ sơ đóng góp và scripts/tao_bao_cao.py, scripts/xuat_pdf.ps1. Số liệu chính thức của Long tại cd57551; khung hướng dẫn có hỗ trợ Claude.
+- **Chỉnh sửa của nhóm:** Huy đã chỉnh nhật ký/hồ sơ và cắt bốn tệp tài liệu, script trước commit e9aa61d; sau bản kiểm tra của Long, Huy yêu cầu khôi phục và sửa hồ sơ. Codex thực hiện sửa, xuất lại và kiểm chứng; chưa có xác nhận Huy tự đọc toàn bộ mã hoặc kiểm tra thủ công mọi trang.
+- **Kiểm chứng:** Codex chạy scripts/build.py: 20/20, BUILD OK; scripts/kiem_thu_phan_tich.py: 5/5. Kiểm tra CLI, phân tích trên bản sao dữ liệu chính thức, xuất PDF từ Word và render Word/PDF/PPTX. Việc kiểm tra của Codex không thay cho nhóm tự demo và giải thích mã.
+- **Commit/issue liên quan:** e9aa61d; đợt sửa hồ sơ gồm “Sửa nhật ký sử dụng AI”, “Khôi phục script tạo báo cáo”, “Bổ sung báo cáo Word”, “Bổ sung báo cáo PDF” và các commit riêng từng tệp ngày 11/12/2026.
 
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
