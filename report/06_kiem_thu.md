@@ -1,6 +1,6 @@
 # 6. Cài đặt và kiểm chứng
 
-**Bản nháp còn thiếu mục 6.2–6.3:** chờ Long bổ sung `06b_kiem_chung_dong.md`; phần dưới là kiểm thử chức năng.
+**Bản báo cáo chưa đầy đủ:** mục 6.2–6.3 do Long phụ trách chưa có; phần dưới là kiểm thử chức năng.
 
 ## 6.1. Bộ kiểm thử và kiểm tra chức năng
 
@@ -14,14 +14,14 @@ Bộ kiểm thử hiện tại có 20 test. Huy bổ sung Atomic, Reduction và 
 | Serial/Local | 4 | `tests/test_kmeans.cpp`: tính tay, hòa, cụm rỗng, K=1, trần vòng, parity |
 | Đồng bộ/lịch chia | 4 | `tests/test_kmeans_sync.cpp`: Atomic/Reduction/Critical, parity, lịch chia, stress |
 | OpenMP | 1 | `tests/test_main.cpp`: số luồng thực tế |
-| Tổng | 20 | Lần build cục bộ 10/12/2026: 20/20, BUILD OK |
+| Tổng | 20 | Kiểm tra ngày 11/12/2026 bằng Codex: 20/20, BUILD OK |
 
 Stress gồm bốn chế độ song song, bốn số luồng 2/3/4/8, mỗi cấu hình ba lượt: 48 lượt trên N = 4.099, D = 3, K = 2, sáu nhóm sinh, seed dữ liệu 901 và seed khởi tạo 19. N lẻ và K nhỏ hơn p kiểm tra chia không đều và luồng không có cụm cập nhật. Test lịch chia chạy static, dynamic và guided rồi so với serial. Các lượt stress nằm trong một test đăng ký, không cộng thành 48 test độc lập.
 
 `check_fit` tại `tests/kmeans_check.hpp` tính lại khoảng cách bằng long double, kiểm tra nhãn gần nhất, SSE, số vòng, hội tụ, trace và cụm rỗng. `testing::close` dùng sai số tuyệt đối 1e-10 cộng sai số tương đối 1e-9 nhân thang giá trị; riêng test A1 truyền 1e-9 cho cả hai. Nhãn/số vòng/trạng thái được đối chiếu chính xác. Thứ tự cộng song song có thể thay đổi bit cuối nên SSE dùng dung sai. Bộ phân tích benchmark dùng dung sai SSE tương đối 1e-6, không nhầm với dung sai test C++.
 
-Lệnh mẫu `parallel_lab a2 --csv data/sample.csv --k 2 --mode local --threads 2` phải trả score = 4, iterations = 2, converged = 1, final_empty = 0. Bộ dữ liệu gồm bốn điểm có hai tâm cuối (0,1) và (10,11). Các thời gian kiểm tra cục bộ không dùng làm benchmark chính thức.
+Lệnh mẫu `parallel_lab a2 --csv data/sample.csv --k 2 --mode local --threads 2` phải trả score = 4, iterations = 2, converged = 1, final_empty = 0. Bộ dữ liệu gồm bốn điểm có hai tâm cuối (0,1) và (10,11). Các thời gian chạy thử không dùng làm benchmark chính thức.
 
 Các cột prepare, io, runtime, init, compute và total tách chuẩn bị, đọc CSV, tạo nhóm luồng, chọn tâm, lời gọi Lloyd và phạm vi tổng. Assign/update tích lũy các mốc trong vòng Lloyd, còn compute gồm cả gán lại cuối và đếm cụm rỗng. Ghi nhãn/trace ra đĩa nằm ngoài total; nếu bật trace, thao tác ghi vector trong Lloyd vẫn nằm trong compute. Chi tiết ở chương 7.
 
-Năm nhóm kiểm thử `scripts/kiem_thu_phan_tich.py` đạt trong phiên 10/12. Tính lại các trường thống kê từ 620 mẫu chính thức (580 perf và 40 conv) khớp các bảng Long đã lưu; pipeline phân tích chạy trên bản sao trong `build/day10/`, giữ nguyên dữ liệu gốc. Đây là kiểm tra bằng Codex, chưa thay cho việc Huy tự chạy và giải thích khi bảo vệ.
+Năm nhóm kiểm thử `scripts/kiem_thu_phan_tich.py` đạt khi Codex chạy ngày 11/12/2026. Tính lại các trường thống kê từ 620 mẫu chính thức (580 perf và 40 conv) khớp các bảng Long đã lưu; pipeline phân tích chạy trên bản sao, giữ nguyên dữ liệu gốc. Các kiểm tra do Codex thực hiện được khai trong AI_USAGE.md.
