@@ -135,5 +135,17 @@ Theo mẫu trong đề (mục B.2). Mỗi lần dùng AI thêm một mục mới
 - **Kiểm chứng:** 20/20 test, kiem_thu_phan_tich.py 5/5, benchmark 580 lần đo, 116 cấu hình, a2_mismatch_vs_serial = 0, không thiếu baseline, bộ hội tụ trần 80 có 11/20 lần chạm trần, trần 400 thì 20/20 lần hội tụ (chậm nhất 364 vòng), cờ biên dịch: -O3 median 18,9 ms, -O2 34,8 ms, -O3 -march=native 13,8 ms.
 - **Commit/issue liên quan:** Commit ngày 10/12/2026.
 
+### 10
+- **Thời gian:** 11/12/2026
+- **Người sử dụng:** Nguyễn Minh Huy – 20227020.
+- **Công cụ/mô hình:** Codex
+- **Mục đích:** Cập nhật kết quả Long, hoàn thiện tài liệu và báo cáo.
+- **Prompt hoặc tóm tắt prompt:** kiểm tra dữ liệu, chạy mô phỏng, tổng hợp báo cáo.
+- **Kết quả:** Codex hướng dẫn demo; cập nhật báo cáo cũ, README và script xuất tài liệu.
+- **Phần đã sử dụng:** Nội dung và script; kết quả phần công việc ngày 10/12 của Long.
+- **Chỉnh sửa của nhóm:**Hoàn thiện báo cáo và chạy kiểm thử hoàn thành lại các mục ở các ngày trước.
+- **Kiểm chứng:**  Codex chạy kiểm thử C++ đạt 20/20, kiểm thử Python đạt 5/5 nhóm và 16 lượt chạy CLI thành công. Kết quả thống kê được đối chiếu trên bộ dữ liệu chính thức gồm 620 mẫu và cho kết quả khớp. Báo cáo Word đã cập nhật mục lục, xuất PDF; slide được kiểm tra và chỉnh sửa bố cục. Huy chưa thực hiện bước duyệt cuối.
+- **Commit/issue liên quan:** Commit ngày 11/12/2026.
+
 ## Tuyên bố
 Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.

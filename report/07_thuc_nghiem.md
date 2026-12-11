@@ -4,17 +4,20 @@
 
 | Mục | Giá trị |
 |---|---|
-| CPU | [TV1 bổ sung từ environment.json] |
-| Số lõi vật lý | [TV1 bổ sung từ environment.json] |
-| Số luồng logic | [TV1 bổ sung từ environment.json] |
-| RAM | [TV1 bổ sung từ environment.json] |
-| Hệ điều hành | [TV1 bổ sung từ environment.json] |
-| Trình biên dịch và phiên bản | [TV1 bổ sung từ environment.json] |
-| Cờ biên dịch thực tế | [TV1 bổ sung từ environment.json] |
-| Phiên bản OpenMP và runtime | [TV1 bổ sung từ environment.json] |
+| CPU | Intel Core i5-12400F |
+| Số lõi vật lý | 6 |
+| Số luồng logic | 12 |
+| RAM | 15,85 GiB |
+| Hệ điều hành | Windows 11, build 10.0.26300 |
+| Trình biên dịch và phiên bản | GCC MinGW-w64 UCRT 13.2.0 (Brecht Sanders r8) |
+| Cờ biên dịch thực tế | `-std=c++17 -Wall -Wextra -fopenmp -O3 -DNDEBUG` |
+| Phiên bản OpenMP và runtime | `_OPENMP=201511` (OpenMP 4.5), GCC/libgomp; chưa lưu phiên bản DLL riêng |
 | GPU | Không sử dụng; chương trình chạy trên CPU |
 
 `scripts/build.py` mặc định dùng C++17, `-Wall -Wextra -fopenmp -O3 -DNDEBUG`. Cờ thực tế của từng lần đo phải lấy từ build.json được lưu trong environment.json; không mặc định rằng mọi bộ đo dùng cùng phiên bản GCC hoặc OpenMP. Thông tin máy Huy trong lần thử Ngày 8 không thay cho máy TV1.
+
+
+Nguồn: `results/may_tv1/environment.json` và ảnh `results/may_tv1/task_manager_cpu.png`; không lấy cấu hình máy Huy.
 
 ## 7.2. Ma trận thí nghiệm
 
@@ -64,6 +67,6 @@ Bộ conv chạy một lần cho mỗi cấu hình vì dùng để kiểm tra ch
 
 ## 7.4. Giới hạn và nguyên tắc diễn giải
 
-Dữ liệu `results/thu_day8` và `results/thu_day8_hoitu` được Codex chạy thực tế trên máy Huy theo yêu cầu ngày 09/12/2026 để kiểm tra script. Đây không phải số liệu chính thức và không phải xác nhận Huy đã tự tái lập. TV1 sẽ đo chính thức Ngày 9 (10/12/2026); các kết luận hiệu năng và môi trường chính thức sẽ bổ sung từ lần đo đó.
+Dữ liệu `results/thu_day8` và `results/thu_day8_hoitu` được Codex chạy thực tế trên máy Huy theo yêu cầu ngày 09/12/2026 để kiểm tra script. Đây không phải số liệu chính thức và không phải xác nhận Huy đã tự tái lập. Số liệu chính thức do Long cung cấp trong commit `cd57551` ngày 10/12/2026 được dùng cho kết luận chương 10; chương 8–9 đang chờ Long bổ sung. Metadata ghi thời điểm perf 2026-12-09T12:58:39; cần Long xác nhận ngày đo/đồng hồ máy, không tự sửa metadata.
 
-Cần giữ nguồn điện, tải nền, cờ biên dịch và môi trường runtime nhất quán trong một phép so. Khi hai median gần nhau nhưng IQR lớn, chưa đủ căn cứ kết luận phương án nào nhanh hơn. Số liệu hội tụ, SSE và thời gian phải được xét cùng nhau; không đánh đổi tính đúng để có speedup cao. Bản nháp hiện vẫn thiếu phần thiết kế song song 5.1–5.2 và kiểm chứng động 6.2–6.3 do TV1 bổ sung. Những nhận xét lịch sử trong các chương cũ cần nhóm rà soát khi hoàn thiện báo cáo Ngày 10.
+Cần giữ nguồn điện, tải nền, cờ biên dịch và môi trường runtime nhất quán trong một phép so. Khi hai median gần nhau nhưng IQR lớn, chưa đủ căn cứ kết luận phương án nào nhanh hơn. Số liệu hội tụ, SSE và thời gian phải được xét cùng nhau; không đánh đổi tính đúng để có speedup cao. Theo lựa chọn của Huy, giữ thiếu các mục 5.1–5.2, 6.2–6.3 và chương 8–9 để Long bổ sung; không thay bằng nội dung Codex soạn.

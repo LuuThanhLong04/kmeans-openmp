@@ -1,6 +1,6 @@
 # 4. Thuật toán Lloyd K-means
 
-Phần này trình bày thiết kế thuật toán theo hướng dẫn Ngày 4 do Long cung cấp trong gói `TTSSnew- 12.5.zip`, đối chiếu với `include/parallel_lab.hpp`. Đến ngày 05/12/2026, nhóm đã có dữ liệu, bài A1 và hàm khởi tạo `lab::initialize`. Vòng lặp Lloyd và các chế độ cập nhật tâm thuộc kế hoạch Ngày 5–6, chưa được cài đặt trong kho tại thời điểm viết phần này.
+Phần này trình bày Lloyd, Random và K-means++, đối chiếu `include/parallel_lab.hpp`, `src/init.cpp` và `src/kmeans.cpp`. Mã hiện có đủ năm chế độ; phần khởi tạo do Huy phụ trách, serial/local do Long phụ trách.
 
 ## 4.1. Hàm mục tiêu
 
@@ -54,7 +54,7 @@ $$
 
 Thiết kế dừng khi $\Delta_t\le\varepsilon$ và đặt `Fit::converged = true`. Nếu hết số vòng cho phép mà chưa đạt ngưỡng, trường này bằng `false`. Cần xét điều kiện đạt ngưỡng trước điều kiện chạm giới hạn: đạt ngưỡng ngay ở vòng cuối vẫn được tính là hội tụ theo tiêu chí của chương trình. Nếu dùng bình phương khoảng cách để tránh khai căn, phải so với $\varepsilon^2$, không so trực tiếp với $\varepsilon$.
 
-Tài liệu Ngày 4 nêu epsilon bằng `0,001` và số vòng tối đa mặc định là `80`. Tuy nhiên, chữ ký `lab::kmeans` hiện yêu cầu truyền rõ `max_iterations` và `tolerance`; chỉ tham số `trace` có mặc định `false`. Vì chưa có phần cài đặt Lloyd và lệnh `a2`, hai giá trị trên là cấu hình dự kiến theo tài liệu, chưa phải mặc định đã hoạt động trong chương trình.
+Tài liệu Ngày 4 nêu epsilon bằng `0,001` và số vòng tối đa mặc định là `80`. Tuy nhiên, chữ ký `lab::kmeans` hiện yêu cầu truyền rõ `max_iterations` và `tolerance`; chỉ tham số `trace` có mặc định `false`. Lệnh `a2` hiện đặt mặc định trần 80 và ngưỡng 0,001 tại `src/cli_kmeans.cpp`, rồi truyền rõ vào thư viện.
 
 Sau lần cập nhật cuối, nhãn từ bước gán trước đó có thể không còn ứng với bộ tâm mới. Thiết kế vì thế yêu cầu gán lại nhãn, tính SSE và đếm cụm rỗng theo tâm cuối trước khi trả `Fit`; lần gán này không tính là một vòng Lloyd mới. `Fit::iterations` đếm các vòng đã thực hiện. Khi bật trace, `sse_before_update` ghi SSE trước cập nhật, còn `max_center_shift` ghi độ dịch chuyển sau cập nhật; không nên nhầm SSE trong trace với SSE cuối của kết quả.
 
@@ -77,7 +77,7 @@ Mảng `chosen` đánh dấu các chỉ số đã dùng và đặt trọng số 
 
 So với mã mẫu trong tài liệu của Long, bản cài đặt bổ sung kiểm tra đầu vào và dùng `long double` khi tính D², đồng thời chia các trọng số cho giá trị lớn nhất trước khi cộng. Cùng chia cho một hệ số dương không đổi tỷ lệ xác suất, nhưng giúp tránh tràn tổng. Trên GCC UCRT64 đang dùng, `long double` có miền biểu diễn rộng hơn `double`, hỗ trợ các tọa độ rất lớn hoặc rất nhỏ tốt hơn. Nếu khoảng cách vẫn vượt miền số của kiểu tính toán, hàm báo `std::runtime_error`; không bảo đảm xử lý mọi miền số trên mọi nền tảng.
 
-Hai cách đều dùng `std::mt19937_64` với seed truyền vào. Cùng dữ liệu, phương pháp, seed và môi trường thư viện C++ sẽ cho cùng kết quả. Không cam kết chuỗi tâm giống từng bit giữa các thư viện chuẩn khác nhau vì cách hiện thực phân phối ngẫu nhiên có thể khác. Khởi tạo được thực hiện tuần tự; việc đo `init_ms` thuộc phần lệnh `a2` dự kiến. Chưa có số liệu thực nghiệm để khẳng định K-means++ luôn cho SSE tốt hơn Random trên dữ liệu của nhóm.
+Hai cách đều dùng `std::mt19937_64` với seed truyền vào. Cùng dữ liệu, phương pháp, seed và môi trường thư viện C++ sẽ cho cùng kết quả. Không cam kết chuỗi tâm giống từng bit giữa các thư viện chuẩn khác nhau vì cách hiện thực phân phối ngẫu nhiên có thể khác. Khởi tạo được thực hiện tuần tự; lệnh `a2` đo riêng `init_ms`. Kết quả chính thức được tóm tắt ở chương 10; không khẳng định K-means++ luôn tốt hơn Random.
 
 ## 4.6. Độ phức tạp
 

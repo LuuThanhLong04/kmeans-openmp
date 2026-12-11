@@ -1,5 +1,7 @@
 # 5. Thiết kế K-means song song — phần đồng bộ
 
+**Bản nháp còn thiếu mục 5.1–5.2:** chờ Long bổ sung `05_thiet_ke_song_song.md`; phần dưới bắt đầu từ 5.3.
+
 Phần Ngày 6, 07/12/2026, thuộc công việc của Nguyễn Minh Huy (20227020). Nội dung tiếp nối cài đặt serial và local của Long trong `src/kmeans.cpp`; không thay thế các mục 5.1–5.2 của Long. Codex hỗ trợ triển khai, kiểm chứng trên máy và soạn thảo theo tài liệu Ngày 6 do Long cung cấp; Huy cần đọc và duyệt trước khi nộp.
 
 ## 5.3. Phương án atomic
@@ -8,7 +10,7 @@ Trong bước gán, các luồng cùng đọc bộ tâm hiện tại để tìm 
 
 Mỗi điểm cần D + 1 phép cộng nguyên tử, nên mỗi vòng Lloyd thực hiện N × (D + 1) thao tác này. Với 100.000 điểm và 12 chiều, đó là 1.300.000 thao tác mỗi vòng. Khi nhiều điểm vào cùng một cụm, các luồng liên tục tranh quyền cập nhật những ô nhớ gần nhau. Việc bảo đảm tính nguyên tử và chuyển quyền sở hữu cache line giữa các lõi có thể tốn hơn chi phí cộng thông thường. Vì vậy, giảm số bản sao mảng chưa chắc làm thuật toán nhanh hơn. Chi phí thực tế còn phụ thuộc dữ liệu, số luồng và cách trình biên dịch hiện thực atomic.
 
-Atomic chỉ bảo vệ từng phép cộng. Muốn lấy tổng chia cho số đếm, chương trình phải chờ tất cả điểm đã được xử lý. Rào ngầm cuối `omp for schedule(static)` bảo đảm bước gán hoàn tất và không còn luồng đọc tâm cũ trước khi bước cập nhật ghi tâm mới. Không dùng `nowait` ở vị trí này. Bước cập nhật chia theo cụm: mỗi cụm được một luồng cập nhật, nên không cần atomic khi ghi tâm. Khi K nhỏ hơn số luồng, một số luồng không có cụm để cập nhật nhưng vẫn tham gia các điểm đồng bộ.
+Atomic chỉ bảo vệ từng phép cộng. Muốn lấy tổng chia cho số đếm, chương trình phải chờ tất cả điểm đã được xử lý. Rào ngầm cuối `omp for schedule(runtime)` bảo đảm bước gán hoàn tất và không còn luồng đọc tâm cũ trước khi bước cập nhật ghi tâm mới. Không dùng `nowait` ở vị trí này. Bước cập nhật chia theo cụm: mỗi cụm được một luồng cập nhật, nên không cần atomic khi ghi tâm. Khi K nhỏ hơn số luồng, một số luồng không có cụm để cập nhật nhưng vẫn tham gia các điểm đồng bộ.
 
 SSE được cộng vào biến riêng qua `reduction(+:sse)`, còn độ dịch tâm lớn nhất dùng `reduction(max:shift)`. Các giá trị này chỉ được dùng để ghi trace và kiểm tra điều kiện dừng sau khi vùng song song kết thúc. Nhánh mới dùng lại hàm tìm tâm, hàm cập nhật, xử lý cụm rỗng và phần gán nhãn cuối của Long: khi hòa chọn tâm có chỉ số nhỏ nhất, cụm rỗng giữ nguyên tâm, nhãn và SSE trả về ứng với bộ tâm cuối.
 
@@ -41,10 +43,14 @@ Gọi p là số luồng thực tế. Bảng dưới chỉ xét vùng cộng d�
 | Ưu điểm | Kiểm soát vùng nhớ, đệm và cách gộp | Ít bộ nhớ phụ, dễ thấy vị trí bảo vệ phép cộng | Mã gọn, không tự viết vòng gộp các bản sao |
 | Hạn chế | Nhiều mã, vùng riêng và bước gộp tăng theo p; K < p làm một số luồng rảnh | Tranh chấp bộ nhớ có thể lớn | Ít kiểm soát cách gộp; tốn bộ nhớ riêng; cập nhật tuần tự có thể thành giới hạn |
 
-Trong thư viện, local giữ `schedule(runtime)` của Long. Lệnh A2 đặt lịch `static` trước khi chạy để so sánh cùng lịch với atomic và reduction; không bổ sung tùy chọn dynamic/guided. `Mode::critical` đã có sẵn trong header của Long được giữ nguyên để không đổi API, nhưng không được triển khai hoặc chấp nhận ở CLI trong Ngày 6.
+## 5.6. Critical và lịch chia trong mã hiện tại
 
-Cảnh báo GCC về `omp master` được xử lý bằng thay đổi tối thiểu sang `omp masked` không có `filter`. Cách viết này vẫn chỉ giao khối ghi thời gian/số luồng cho luồng chính và không có rào ngầm ở đầu hoặc cuối, như [đặc tả masked](https://www.openmp.org/spec-html/5.2/openmpse61.html). Các rào của vòng lặp được giữ nguyên. GCC UCRT64 16.2.0 biên dịch và chạy đủ 19 test sau thay đổi mà không báo cảnh báo. Bản mã hiện dùng tính năng `masked` mới hơn OpenMP 4.5; số phiên bản 4.5 ở trên nói riêng về array-section reduction, không phải mức tối thiểu cho toàn bộ mã sau sửa.
+Long bổ sung Critical và lịch chia ngày 08/12, sau phần Atomic/Reduction của Huy. Nhánh Critical tính tâm gần nhất ngoài vùng găng rồi bao phần tăng số đếm và cộng tọa độ trong `omp critical(kmeans_cap_nhat)`. Mọi cụm dùng chung tên vùng găng nên mỗi lúc chỉ một luồng cộng dồn, dù hai điểm thuộc hai cụm khác nhau. Sau rào gán, cập nhật tâm chạy song song theo cụm giống Atomic. Critical dùng mảng tổng chung O(KD+K), tránh bản sao theo luồng nhưng có chi phí xếp hàng.
 
-Các mốc đo được giữ đúng cấu trúc `Fit`. `assign_ms` và `update_ms` là tổng thời gian qua các vòng Lloyd, có cả chi phí đồng bộ liên quan; không phải thời gian thuần của các phép tính số học. Local tính gộp các khối riêng vào bước cập nhật, còn reduction tính gộp của OpenMP vào bước gán. Với local/atomic, mốc phân chia được luồng chính ghi sau rào gán; do `masked` không có rào riêng, các luồng khác có thể đã bắt đầu cập nhật trong lúc ghi mốc. Vì vậy, các số này dùng để quan sát phân bố chi phí theo cách cài đặt, không để so sánh tuyệt đối hai pha độc lập. Tổng `compute_ms` còn gồm cấp phát, điều khiển vòng lặp, trace nếu bật, gán lại nhãn cuối và đếm cụm rỗng.
+Cả bốn chế độ song song dùng `schedule(runtime)` ở bước gán. `src/cli_kmeans.cpp` gọi `omp_set_schedule` từ `--schedule static|dynamic|guided` và `--chunk`; mặc định static, chunk 0. Dynamic chunk 1 cấp việc từng điểm; chunk 1000 gom một nghìn điểm; guided giảm dần kích thước khối. Bước cập nhật Local/Atomic/Critical vẫn chia static, Reduction cập nhật tuần tự.
 
-Số liệu chạy thử trên máy Huy được ghi tại mục 6.1. Đây là lần kiểm tra chức năng, chưa phải thí nghiệm hiệu năng có lặp để xếp hạng các phương án.
+Mã hiện tại dùng `omp master` để ghi mốc thời gian và số luồng, phù hợp bộ đo GCC 13.2.0. Bản ngày 07/12 từng dùng masked để tránh cảnh báo GCC mới; đó là lịch sử, không phải mã bộ đo hiện tại. GCC 16.2.0 cảnh báo master deprecated nhưng vẫn build và đạt 20 test; phiên hoàn thiện không sửa mã thuật toán của Long.
+
+Các mốc đo được giữ đúng cấu trúc `Fit`. `assign_ms` và `update_ms` là tổng thời gian qua các vòng Lloyd, có cả chi phí đồng bộ liên quan; không phải thời gian thuần của các phép tính số học. Local tính gộp các khối riêng vào bước cập nhật, còn reduction tính gộp của OpenMP vào bước gán. Với local/atomic, mốc phân chia được luồng chính ghi sau rào gán; do `master` không có rào riêng, các luồng khác có thể đã bắt đầu cập nhật trong lúc ghi mốc. Vì vậy, các số này dùng để quan sát phân bố chi phí theo cách cài đặt, không để so sánh tuyệt đối hai pha độc lập. Tổng `compute_ms` còn gồm cấp phát, điều khiển vòng lặp, trace nếu bật, gán lại nhãn cuối và đếm cụm rỗng.
+
+Số liệu xếp hạng chính thức ở chương 8; kiểm tra chức năng trên máy Huy không thay cho lần đo của Long.

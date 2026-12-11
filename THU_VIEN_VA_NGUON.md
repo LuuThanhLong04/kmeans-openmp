@@ -1,15 +1,14 @@
 # Thư viện, công cụ và nguồn tham khảo
 
-Mã bài toán, kiểm thử và script được viết theo hướng dẫn do Claude soạn (xem `AI_USAGE.md`), nhóm đã chạy, kiểm thử và giải thích được. Kho không chứa mã nguồn hay tệp nhị phân của bên thứ ba. Cột phiên bản điền theo máy đo thực tế.
 
 | Thành phần | Vai trò | Phiên bản | Nguồn / giấy phép |
 |---|---|---|---|
 | GCC + libgomp (MinGW-w64, bản WinLibs) | Biên dịch, runtime OpenMP | 13.2.0 | GPL kèm GCC Runtime Library Exception, https://gcc.gnu.org |
-| Clang + LLVM OpenMP + Archer (WSL) | Kiểm tra race | [...] | Apache 2.0 with LLVM Exceptions, https://openmp.llvm.org |
-| Valgrind (WSL) | Kiểm tra rò rỉ | [...] | GPL, https://valgrind.org |
-| Python | Script build, benchmark, phân tích | [...] | PSF License |
-| Matplotlib | Vẽ biểu đồ | [...] | Matplotlib License (dựa trên PSF) |
-| psutil | Số lõi vật lý, RAM, giới hạn CPU khi đo | [...] | BSD 3-Clause, https://github.com/giampaolo/psutil |
+| Clang + LLVM OpenMP + Archer (WSL) | Kiểm tra race | Clang 18.1.3 theo log; chưa lưu phiên bản libomp/Archer riêng | Apache 2.0 with LLVM Exceptions, https://openmp.llvm.org |
+| Valgrind (WSL) | Kiểm tra rò rỉ | 3.22.0 theo log | GPL, https://valgrind.org |
+| Python | Script build, benchmark, phân tích | Máy Long 3.13.2 theo environment.json | PSF License |
+| Matplotlib | Vẽ biểu đồ | Chưa lưu phiên bản máy Long; cần Long bổ sung | Matplotlib License (dựa trên PSF) |
+| psutil | Số lõi vật lý, RAM, giới hạn CPU khi đo | Chưa lưu phiên bản máy Long; cần Long bổ sung | BSD 3-Clause, https://github.com/giampaolo/psutil |
 | OpenMP API 4.5 | Đặc tả `parallel`, `for`, `reduction`, `atomic`, `barrier` | 4.5 | https://www.openmp.org/specifications/ |
 
 ## Tài liệu thuật toán
@@ -19,5 +18,10 @@ Mã bài toán, kiểm thử và script được viết theo hướng dẫn do C
 - G. M. Amdahl, AFIPS 1967.
 
 ## Mã tham khảo
-- Mã nguồn trong kho được viết theo hướng dẫn do Claude viết, mỗi ngày dùng phần nào ghi trong `AI_USAGE.md`.
-- Kho không dùng mã của bên thứ ba.
+
+
+## Công cụ hoàn thiện tài liệu ngày 10/12
+
+Pandoc 3.9 portable trong build/ để ghép DOCX/PPTX; Microsoft Word/PowerPoint 16.0 để xuất PDF và render kiểm tra. PyMuPDF 2.2 chỉ dùng cục bộ trong build/day10/deps để xem PDF, không đưa thư viện vào bộ nộp. Các công cụ này không chạy benchmark chính thức.
+
+Nguồn giấy phép đã đối chiếu: [GCC/libgomp](https://gcc.gnu.org/onlinedocs/libgomp/Copying.html), [Matplotlib](https://matplotlib.org/stable/project/license.html), [psutil](https://github.com/giampaolo/psutil/blob/master/LICENSE), [Valgrind](https://valgrind.org/info/about.html). Danh mục thuật toán và các điểm chưa xác minh nằm tại report/11_tai_lieu.md.
